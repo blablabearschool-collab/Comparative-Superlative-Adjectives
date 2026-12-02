@@ -3,73 +3,830 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#442D1D">
-  <meta name="description" content="blablabear school · Comparative and Superlative Adjectives interactive lesson.">
   <title>blablabear school · Comparative & Superlative Adjectives</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    :root{
+      --bg:#f6efd8;
+      --card:#fffaf0;
+      --panel:#efe4c7;
+      --line:#d2b48a;
+      --text:#4d3423;
+      --muted:#7a604b;
+      --accent:#9c6a33;
+      --accent-2:#84592c;
+      --soft:#faf3e4;
+      --green:#2f8a57;
+      --green-bg:#e3f4e8;
+      --red:#b44b43;
+      --red-bg:#fde7e2;
+      --shadow:0 14px 40px rgba(91,61,32,.08);
+      --radius:28px;
+      --radius-sm:18px;
+      --fs-body:24px;
+      --fs-small:20px;
+      --fs-h1:76px;
+      --fs-h2:58px;
+      --fs-h3:36px;
+      --fs-number:17px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,#fbf5e7 0,#f7efd9 100%);
+      line-height:1.55;
+      font-size:var(--fs-body);
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .topbar{
+      position:sticky;top:0;z-index:20;
+      backdrop-filter: blur(10px);
+      background:rgba(250,243,228,.92);
+      border-bottom:1px solid rgba(165,126,85,.26);
+    }
+    .topbar-inner{max-width:1600px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:16px;font-weight:900;letter-spacing:.08em}
+    .brand-badge{width:72px;height:72px;border-radius:50%;overflow:hidden;border:3px solid rgba(156,106,51,.25);background:#fff}
+    .brand-title{font-size:22px;line-height:1.1}
+    .jump{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .jump a{padding:10px 16px;border:2px solid rgba(156,106,51,.25);border-radius:999px;font-size:16px;font-weight:800;color:var(--accent)}
+    .hero{max-width:1600px;margin:0 auto;padding:26px 28px 32px}
+    .hero-strip{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;text-transform:uppercase;letter-spacing:.16em;font-size:18px;color:#8b6a43;font-weight:900;margin:8px 4px 18px}
+    .hero-body{display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:center}
+    .hero-copy{
+      background:radial-gradient(circle at left top, #fffdf7 0, #fff6e9 38%, #f8edd5 100%);
+      border:2px solid rgba(180,145,98,.32);
+      border-radius:60px;
+      box-shadow:var(--shadow);
+      padding:48px 52px;
+      position:relative;
+      overflow:hidden;
+      min-height:520px;
+      display:flex;flex-direction:column;justify-content:center;
+    }
+    .hero-copy:before{
+      content:"";position:absolute;inset:auto auto 0 -120px;width:330px;height:330px;border-radius:50%;background:rgba(214,190,149,.18)
+    }
+    .eyebrow{font-size:18px;text-transform:uppercase;letter-spacing:.18em;color:#976f45;font-weight:900;margin:0 0 18px;position:relative;z-index:1}
+    h1,h2,h3{font-family: Georgia, "Times New Roman", serif;line-height:1.03;margin:0 0 16px;color:#4f3522}
+    h1{font-size:var(--fs-h1);max-width:10ch;position:relative;z-index:1}
+    h1 span{font-style:italic;color:#a07394}
+    .lead{font-size:34px;max-width:18ch;color:#674d3a;position:relative;z-index:1;margin:12px 0 24px}
+    .button-row{display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+    .button{display:inline-flex;align-items:center;justify-content:center;padding:18px 30px;border-radius:999px;border:2px solid var(--accent);font-weight:900;font-size:28px;cursor:pointer;transition:.2s}
+    .button-solid{background:var(--accent);color:#fff4e4;box-shadow:0 10px 22px rgba(156,106,51,.18)}
+    .button-soft{background:transparent;color:var(--accent)}
+    .hero-tags{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1}
+    .tag{padding:10px 16px;border:2px dashed rgba(156,106,51,.35);border-radius:999px;font-size:20px;font-weight:800;color:#7d5d3f;background:rgba(255,255,255,.4)}
+    .hero-visual{display:flex;flex-direction:column;gap:18px;align-items:center}
+    .circle-frame{width:min(100%,650px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:14px solid rgba(255,255,255,.75);background:#fff;box-shadow:var(--shadow)}
+    .circle-frame img{width:100%;height:100%;object-fit:cover}
+    .hero-note{font-size:28px;color:#7d634e;font-style:italic}
+
+    .page{max-width:1600px;margin:0 auto;padding:10px 28px 80px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px}
+    .sidebar{position:sticky;top:112px;align-self:start;background:rgba(239,228,199,.65);border:2px solid rgba(180,145,98,.24);border-radius:28px;padding:20px;box-shadow:var(--shadow)}
+    .sidebar h3{font-size:26px;margin-bottom:14px;letter-spacing:.14em;text-transform:uppercase;font-family:inherit;color:#84592c}
+    .side-nav{display:grid;gap:10px}
+    .side-nav a{display:flex;gap:14px;align-items:center;padding:12px 10px;border-radius:18px;font-size:20px;font-weight:800;color:#654a36}
+    .side-nav a:hover,.side-nav a.active{background:#fff7eb}
+    .side-nav span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid rgba(156,106,51,.26);font-size:15px;color:#9c6a33}
+    .side-progress{margin-top:22px;padding-top:18px;border-top:2px solid rgba(156,106,51,.16);display:grid;gap:10px}
+    .side-progress b{font-size:24px}
+    .track{height:12px;background:#fff7e9;border-radius:999px;overflow:hidden;border:1px solid rgba(156,106,51,.14)}
+    .track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8864a,#6fae7d);transition:.3s}
+    .main{display:grid;gap:24px}
+    .section{background:rgba(255,251,243,.72);border:2px solid rgba(180,145,98,.26);border-radius:38px;padding:34px;box-shadow:var(--shadow);scroll-margin-top:110px}
+    .section-label{font-size:19px;letter-spacing:.18em;text-transform:uppercase;color:#8f693f;font-weight:900;margin-bottom:10px}
+    .section h2{font-size:var(--fs-h2);margin-bottom:18px}
+    .section-intro{font-size:34px;color:#725844;max-width:36ch;margin-bottom:24px}
+    .soft-card{background:var(--card);border:2px solid rgba(180,145,98,.26);border-radius:28px;padding:24px;box-shadow:0 10px 30px rgba(91,61,32,.04)}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .rule-card{height:100%}
+    .rule-card h3{font-size:32px;margin-bottom:10px}
+    .rule-card p,.rule-card li{font-size:26px;color:#5f4837}
+    .rule-card ul{padding-left:24px;margin:0}
+    .note-good,.note-bad{padding:14px 18px;border-radius:18px;font-weight:800;display:block;margin-top:14px;font-size:25px}
+    .note-good{background:var(--green-bg);color:var(--green);border:2px solid rgba(47,138,87,.18)}
+    .note-bad{background:var(--red-bg);color:var(--red);border:2px solid rgba(180,75,67,.18)}
+    .quote-block{padding:22px 28px;border-radius:26px;background:#fffaf1;border:2px solid rgba(156,106,51,.22);font-size:34px;font-weight:800;line-height:1.35;color:#4e3522}
+    .quote-block .emph-blue{color:#284f7c}
+    .quote-block .emph-gold{color:#9c6a33}
+    .blend-stage{background:linear-gradient(180deg,#faf7ef 0,#efe4c7 100%);border-radius:32px;padding:18px;border:2px solid rgba(180,145,98,.18)}
+    .blend-stage img{width:100%;border-radius:24px;mix-blend-mode:multiply}
+
+    table.pretty{width:100%;border-collapse:collapse;overflow:hidden;border-radius:24px;border:2px solid rgba(180,145,98,.22);background:#fffdf8}
+    table.pretty th,table.pretty td{padding:16px 18px;border-bottom:1px solid rgba(180,145,98,.18);vertical-align:top;font-size:23px}
+    table.pretty th{background:#efe4c7;text-align:left;font-size:22px;text-transform:uppercase;letter-spacing:.08em;color:#805f3b}
+    table.pretty tr:last-child td{border-bottom:none}
+    table.pretty td strong{color:#493121}
+
+    .mistake-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+    .mistake-text{font-family:Georgia,"Times New Roman",serif;font-size:31px;line-height:1.65;background:#fffaf1;border-radius:28px;padding:24px;border:2px solid rgba(180,145,98,.22)}
+    .mistake-text .spot{display:inline;border-radius:14px;padding:.05em .12em;cursor:pointer;transition:.18s;white-space:normal}
+    .mistake-text .spot:hover{background:rgba(156,106,51,.10)}
+    .mistake-text .spot.active{background:#f2e2c7;box-shadow:inset 0 0 0 2px rgba(156,106,51,.22)}
+    .mistake-text .spot.correct{background:var(--green-bg);color:var(--green);font-weight:700}
+    .mistake-text .spot.wrong{background:var(--red-bg);color:var(--red);font-weight:700}
+    .options-box{background:#fffaf1;border-radius:24px;padding:22px;border:2px solid rgba(180,145,98,.22);display:grid;gap:12px;min-height:220px}
+    .options-box h3{font-size:30px;margin:0 0 4px}
+    .options-box p{font-size:24px;color:#6c5543;margin:0}
+    .option-btn{padding:16px 18px;border-radius:18px;border:2px solid rgba(156,106,51,.22);background:#fff;font-size:25px;text-align:left;font-weight:800;color:#5d4430;cursor:pointer}
+    .option-btn:hover{background:#fff5e5}
+    .options-placeholder{display:grid;place-items:center;text-align:center;color:#8c715a}
+    .mascot-card{background:#efe0bf;border-radius:28px;padding:24px;border:2px solid rgba(180,145,98,.22)}
+    .mascot-card img{max-width:100%;margin:0 auto 18px}
+    .mascot-card p{font-size:22px;color:#805f45}
+
+    .sort-wrap{display:grid;gap:18px}
+    .word-bank{display:flex;flex-wrap:wrap;gap:12px;padding:20px;background:#fffaf1;border:2px solid rgba(180,145,98,.22);border-radius:24px;min-height:82px}
+    .chip{padding:12px 16px;border-radius:999px;border:2px solid rgba(156,106,51,.2);background:#fff;font-size:24px;font-weight:800;color:#5d4430;cursor:pointer;user-select:none;transition:.15s}
+    .chip.selected{outline:4px solid rgba(156,106,51,.14)}
+    .chip.correct{background:var(--green-bg);border-color:rgba(47,138,87,.22);color:var(--green)}
+    .chip.wrong{background:var(--red-bg);border-color:rgba(180,75,67,.22);color:var(--red)}
+    .sort-columns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+    .sort-col{background:#fffdf8;border:2px solid rgba(180,145,98,.22);border-radius:24px;padding:18px;min-height:330px}
+    .sort-col h3{font-size:28px;margin:0 0 14px;font-family:inherit;color:#6c4d31}
+    .sort-col .dropnote{font-size:20px;color:#97795d;margin-bottom:12px}
+    .sort-list{display:flex;flex-direction:column;gap:10px}
+    .result-chip{padding:12px 14px;border-radius:18px;background:#e8f4ea;color:var(--green);font-size:22px;font-weight:800;border:2px solid rgba(47,138,87,.18)}
+
+    .prompt-grid{display:grid;gap:22px}
+    .prompt-card{background:#f2e7cb;border-top:3px dashed #b89163;border-bottom:3px dashed #b89163;padding:28px 22px}
+    .prompt-card h3{font-size:34px;font-family:inherit;line-height:1.24;margin-bottom:18px}
+    .chips{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .prompt-card textarea{width:100%;min-height:140px;border:2px solid rgba(180,145,98,.28);border-radius:22px;padding:18px;font:inherit;font-size:22px;resize:vertical;background:#fffdf8}
+    .target{padding:18px;border-radius:20px;border:2px solid rgba(180,145,98,.24);background:#fffdf8;font-size:22px}
+
+    .quiz-list{display:grid;gap:18px}
+    .quiz-card{background:#fffaf1;border:2px solid rgba(180,145,98,.22);border-radius:26px;padding:22px}
+    .quiz-card h3{font-size:28px;font-family:inherit;margin:0 0 12px}
+    .quiz-options{display:grid;gap:10px}
+    .quiz-option{padding:14px 16px;border-radius:16px;border:2px solid rgba(156,106,51,.22);background:#fff;font-size:23px;cursor:pointer}
+    .quiz-option.correct{background:var(--green-bg);color:var(--green);border-color:rgba(47,138,87,.22)}
+    .quiz-option.wrong{background:var(--red-bg);color:var(--red);border-color:rgba(180,75,67,.22)}
+    .quiz-feedback{margin-top:10px;font-size:22px;font-weight:800}
+    .part-title{font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#8c683f;font-weight:900;margin:10px 0 0}
+
+    .results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0 20px}
+    .result-box{padding:24px;border-radius:24px;background:#fffdf7;border:2px solid rgba(180,145,98,.24)}
+    .result-box strong{display:block;font-family:Georgia,"Times New Roman",serif;font-size:58px;line-height:1;margin-bottom:10px}
+    .field{display:grid;gap:10px;max-width:780px}
+    .field label{font-size:22px;font-weight:900}
+    .field input{padding:18px 20px;border-radius:22px;border:2px solid rgba(156,106,51,.26);font:inherit;font-size:24px;background:#fffdf8}
+    .results-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+    .fine-print{font-size:18px;color:#81654d;max-width:56ch}
+
+    footer{padding:30px 20px;text-align:center;color:#86684c;font-size:18px}
+
+    @media (max-width: 1280px){
+      :root{--fs-body:22px;--fs-h1:62px;--fs-h2:48px;--fs-h3:32px}
+      .page{grid-template-columns:1fr}
+      .sidebar{position:static}
+      .sort-columns{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .hero-body,.grid-2,.mistake-panel,.results-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 860px){
+      :root{--fs-body:20px;--fs-h1:48px;--fs-h2:38px}
+      .topbar-inner,.hero,.page{padding-left:16px;padding-right:16px}
+      .hero-copy{padding:30px;border-radius:36px;min-height:unset}
+      .lead{font-size:28px}
+      .button{font-size:24px;padding:16px 22px}
+      .sort-columns,.grid-3{grid-template-columns:1fr 1fr}
+      .jump{display:none}
+      .section{padding:22px}
+      .mistake-text{font-size:24px}
+      .rule-card p,.rule-card li,table.pretty th,table.pretty td{font-size:20px}
+    }
+    @media (max-width: 560px){
+      .sort-columns,.grid-3{grid-template-columns:1fr}
+      .hero-strip{font-size:14px}
+      .brand-title{font-size:18px}
+      .brand-badge{width:56px;height:56px}
+      .hero-note,.section-intro,.lead{font-size:24px}
+      .quote-block{font-size:26px}
+      .prompt-card h3{font-size:28px}
+      .results-grid{grid-template-columns:1fr}
+      .mistake-text{font-size:22px}
+      .tag,.chip,.option-btn,.quiz-option{font-size:20px}
+      .button{width:100%}
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar" id="top">
-    <a href="#top" class="brand" aria-label="blablabear school — back to top">
-      <span class="brand-badge"><img src="assets/blablabear-original.png" alt="Original blablabear school mascot"></span>
-      <span class="brand-title">BLABLABEAR<br>SCHOOL</span><span class="brand-star" aria-hidden="true">✦</span>
-    </a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge"><img src="assets/hero-bear.jpg" alt="blablabear"></span>
+        <span class="brand-title">BLABLABEAR<br>SCHOOL</span>
+      </a>
+      <nav class="jump">
+        <a href="#sort-comparative">sort</a>
+        <a href="#elephant-fix">repair</a>
+        <a href="#mcq-test">test</a>
+        <a href="#results">results</a>
+      </nav>
+    </div>
   </header>
-  <div class="racing-rule" aria-hidden="true"></div>
 
-  <section class="hero">
-    <div class="hero-caption"><span>A LITTLE ENGLISH. A LOT OF CONNECTION.</span><span>GRAMMAR LESSON · COMPARATIVE &amp; SUPERLATIVE ADJECTIVES</span></div>
+  <section class="hero" id="top">
+    <div class="hero-strip"><span>A LITTLE ENGLISH. A LOT OF CONNECTION.</span><span>COMPARATIVE &amp; SUPERLATIVE ADJECTIVES</span></div>
     <div class="hero-body">
-      <div class="hero-oval">
-        <div class="hero-inner">
-          <p class="overline">YOUR COSY LITTLE ENGLISH CORNER ✦</p>
-          <h1>Ready to make your English <span>stronger &amp;<br>more precise?</span></h1>
-          <p class="hero-description">Compare animals, cars and ideas with confidence. Learn the rules, practise the patterns and fix the tricky mistakes.</p>
-          <a class="button button-solid" href="#activities">Come on in <span aria-hidden="true">↗</span></a>
-          <div class="hero-chips"><span>notice</span><span>compare</span><span>talk</span><span>practise</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR COSY LITTLE ENGLISH CORNER ✦</p>
+        <h1>Ready to make your English <span>stronger &amp; more precise?</span></h1>
+        <p class="lead">Compare, explain, notice patterns and repair tricky mistakes with confidence.</p>
+        <div class="button-row">
+          <a class="button button-solid" href="#intro-blend">Come on in ↗</a>
+          <a class="button button-soft" href="#results">My results</a>
+        </div>
+        <div class="hero-tags">
+          <span class="tag">notice</span>
+          <span class="tag">compare</span>
+          <span class="tag">repair</span>
+          <span class="tag">talk</span>
+          <span class="tag">practise</span>
         </div>
       </div>
       <div class="hero-visual">
-        <div class="hero-bear"><img src="assets/hero-bear.jpg" alt="A gentle blablabear with a magnifying glass and a little bear cub"></div>
-        <p>Your English journey is getting sharper ✨</p>
+        <div class="circle-frame"><img src="assets/hero-bear.jpg" alt="Bear with magnifying glass"></div>
+        <p class="hero-note">Your English journey is getting sharper ✨</p>
       </div>
     </div>
-    <div class="race-lines" aria-hidden="true"></div>
   </section>
 
-  <div class="layout" id="activities">
-    <aside class="sidebar" aria-label="Lesson sections">
-      <div class="sidebar-stick">
-        <p class="sidebar-title">YOUR ADVENTURE</p>
-        <nav class="side-nav" id="side-nav">
-          <a href="#intro-blend"><span>01</span>See the idea</a>
-          <a href="#comparatives-rules"><span>02</span>Build comparatives</a>
-          <a href="#superlatives-rules"><span>03</span>Build superlatives</a>
-          <a href="#big-table"><span>04</span>Big overview table</a>
-          <a href="#sort-comparative"><span>05</span>Sort comparative adjectives</a>
-          <a href="#sort-superlative"><span>06</span>Sort superlatives</a>
-          <a href="#elephant-fix"><span>07</span>Fix the elephant text</a>
-          <a href="#extra-patterns"><span>08</span>More comparison patterns</a>
-          <a href="#talk-cars"><span>09</span>Let’s talk about cars</a>
-          <a href="#mcq-test"><span>10</span>Grammar challenge</a>
-          <a href="#talk-animals"><span>11</span>Let’s talk about animals</a>
-          <a href="#ford-fix"><span>12</span>Fix the race article</a>
-          <a href="#results"><span>13</span>My results</a>
-        </nav>
-        <div class="side-progress"><span>Lesson progress</span><strong id="sidebar-score">0 / 87 answered · 0 correct</strong><div class="track"><div class="track-bar" id="progress-fill"></div></div><small>Your answers are saved on this device.</small></div>
+  <div class="page">
+    <aside class="sidebar">
+      <h3>Your adventure</h3>
+      <nav class="side-nav" id="sideNav">
+        <a href="#intro-blend"><span>01</span>See the idea</a>
+        <a href="#comparatives-rules"><span>02</span>Comparative rules</a>
+        <a href="#superlatives-rules"><span>03</span>Superlative rules</a>
+        <a href="#big-table"><span>04</span>Big overview</a>
+        <a href="#sort-comparative"><span>05</span>Sort comparatives</a>
+        <a href="#sort-superlative"><span>06</span>Sort superlatives</a>
+        <a href="#elephant-fix"><span>07</span>Spot elephant mistakes</a>
+        <a href="#extra-patterns"><span>08</span>Extra patterns</a>
+        <a href="#talk-cars"><span>09</span>Let’s talk: cars</a>
+        <a href="#mcq-test"><span>10</span>Grammar challenge</a>
+        <a href="#talk-animals"><span>11</span>Let’s talk: animals</a>
+        <a href="#ford-fix"><span>12</span>Fix the race article</a>
+        <a href="#results"><span>13</span>My results</a>
+      </nav>
+      <div class="side-progress">
+        <span>Lesson progress</span>
+        <b id="sidebarScore">0 / 87 answered · 0 correct</b>
+        <div class="track"><span id="progressFill"></span></div>
+        <small>Your answers stay in this browser while this page is open.</small>
       </div>
     </aside>
-    <main class="main-col" id="main-col">
-      <div id="lesson-sections"><div class="loading">Loading your adventure…</div></div>
+
+    <main class="main">
+      <section class="section" id="intro-blend">
+        <div class="section-label">01 / SEE THE IDEA</div>
+        <h2>Animal comparison in our cosy style</h2>
+        <p class="section-intro">Look at the visual story and notice how the sentence compares three animals.</p>
+        <div class="blend-stage">
+          <img src="assets/bear-comparison.jpg" alt="Bear size comparison illustration">
+        </div>
+        <div class="quote-block" style="margin-top:18px">
+          Brown bears are <span class="emph-blue">larger than</span> black bears, but the polar bear is <span class="emph-blue">the largest</span> <span class="emph-gold">of the bears</span>.
+        </div>
+      </section>
+
+      <section class="section" id="comparatives-rules">
+        <div class="section-label">02 / BUILD COMPARATIVES</div>
+        <h2>How to form comparative adjectives</h2>
+        <div class="grid-3">
+          <div class="soft-card rule-card">
+            <h3>Short adjectives</h3>
+            <p>For most one-syllable adjectives, add <b>-er</b>.</p>
+            <ul>
+              <li><b>small → smaller</b></li>
+              <li><b>young → younger</b></li>
+              <li><b>high → higher</b></li>
+              <li><b>fast → faster</b></li>
+            </ul>
+          </div>
+          <div class="soft-card rule-card">
+            <h3>Spelling changes</h3>
+            <ul>
+              <li>Ends in <b>-e</b> → add <b>-r</b>: <b>late → later</b></li>
+              <li>Vowel + consonant → double consonant + <b>-er</b>: <b>big → bigger</b></li>
+              <li>Ends in <b>-y</b> → <b>y → i + er</b>: <b>dry → drier</b></li>
+            </ul>
+          </div>
+          <div class="soft-card rule-card">
+            <h3>Longer adjectives</h3>
+            <p>With many two-syllable and most longer adjectives, use <b>more / less + adjective</b>.</p>
+            <ul>
+              <li><b>more useful</b></li>
+              <li><b>more interesting</b></li>
+              <li><b>less expensive</b></li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:20px">
+          <div class="soft-card rule-card">
+            <h3>Using <i>than</i></h3>
+            <p>We usually use <b>than</b> after comparative adjectives when we compare two things or people.</p>
+            <span class="note-good">✓ Modern machines are smaller <b>than</b> old ones.</span>
+          </div>
+          <div class="soft-card rule-card">
+            <h3>Two easy mistakes to avoid</h3>
+            <span class="note-bad">✕ Don’t say <b>usefuller</b> or <b>more taller</b>.</span>
+            <span class="note-good">✓ Say <b>more useful</b> and <b>taller</b>.</span>
+            <p style="margin-top:12px">Correct model: <i>Mobile phones are more useful than cameras, and Charlotte is taller than Susie.</i></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="superlatives-rules">
+        <div class="section-label">03 / BUILD SUPERLATIVES</div>
+        <h2>How to form superlative adjectives</h2>
+        <div class="grid-3">
+          <div class="soft-card rule-card">
+            <h3>Short adjectives</h3>
+            <p>For most one-syllable adjectives, add <b>-est</b>.</p>
+            <ul>
+              <li><b>small → the smallest</b></li>
+              <li><b>young → the youngest</b></li>
+              <li><b>high → the highest</b></li>
+              <li><b>fast → the fastest</b></li>
+            </ul>
+          </div>
+          <div class="soft-card rule-card">
+            <h3>Spelling changes</h3>
+            <ul>
+              <li>Ends in <b>-e</b> → add <b>-st</b>: <b>late → the latest</b></li>
+              <li>Vowel + consonant → double consonant + <b>-est</b>: <b>big → the biggest</b></li>
+              <li>Ends in <b>-y</b> → <b>y → i + est</b>: <b>happy → the happiest</b></li>
+            </ul>
+          </div>
+          <div class="soft-card rule-card">
+            <h3>Longer adjectives</h3>
+            <p>For many longer adjectives, use <b>the most / the least + adjective</b>.</p>
+            <ul>
+              <li><b>the most useful</b></li>
+              <li><b>the most interesting</b></li>
+              <li><b>the least expensive</b></li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:20px">
+          <div class="soft-card rule-card">
+            <h3>Using <i>the</i>, <i>in</i> and <i>of</i></h3>
+            <p>We normally use <b>the</b> before superlatives. We often use <b>in</b> before singular place/group nouns and <b>of</b> before plural groups.</p>
+            <span class="note-good">✓ Ben is <b>the oldest</b> player <b>in</b> the team.</span>
+            <span class="note-good">✓ Ben is <b>the oldest</b> <b>of</b> the players.</span>
+          </div>
+          <div class="soft-card rule-card">
+            <h3>Irregular forms</h3>
+            <ul>
+              <li><b>good → the best</b></li>
+              <li><b>bad → the worst</b></li>
+              <li><b>far → the farthest / the furthest</b></li>
+            </ul>
+            <span class="note-bad">✕ Don’t say <b>the most good</b>.</span>
+            <span class="note-good">✓ Say <b>the best</b>.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="big-table">
+        <div class="section-label">04 / BIG OVERVIEW</div>
+        <h2>Comparative and superlative forms at a glance</h2>
+        <table class="pretty">
+          <thead><tr><th>Pattern</th><th>Comparative</th><th>Superlative</th></tr></thead>
+          <tbody>
+            <tr><td><strong>One syllable</strong></td><td>add <b>-er</b><br><b>small → smaller</b><br><b>fast → faster</b></td><td>add <b>-est</b><br><b>small → the smallest</b><br><b>fast → the fastest</b></td></tr>
+            <tr><td><strong>Ends in -e</strong></td><td>add <b>-r</b><br><b>nice → nicer</b><br><b>wide → wider</b></td><td>add <b>-st</b><br><b>nice → the nicest</b><br><b>wide → the widest</b></td></tr>
+            <tr><td><strong>Vowel + consonant</strong></td><td>double consonant + <b>-er</b><br><b>big → bigger</b><br><b>thin → thinner</b></td><td>double consonant + <b>-est</b><br><b>big → the biggest</b><br><b>thin → the thinnest</b></td></tr>
+            <tr><td><strong>Ends in -y</strong></td><td><b>y → i + er</b><br><b>friendly → friendlier</b><br><b>dry → drier</b></td><td><b>y → i + est</b><br><b>friendly → the friendliest</b><br><b>dry → the driest</b></td></tr>
+            <tr><td><strong>Two or more syllables</strong></td><td><b>more / less + adjective</b><br><b>more useful</b><br><b>less expensive</b></td><td><b>the most / the least + adjective</b><br><b>the most useful</b><br><b>the least expensive</b></td></tr>
+            <tr><td><strong>Irregular</strong></td><td><b>better</b>, <b>worse</b>, <b>farther / further</b></td><td><b>the best</b>, <b>the worst</b>, <b>the farthest / the furthest</b></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section" id="sort-comparative">
+        <div class="section-label">05 / SORT THE WORDS</div>
+        <h2>Put each adjective into the correct comparative column</h2>
+        <p class="section-intro">Tap a word in the bank, then tap the correct column. Correct answers turn green and show the comparative form. Wrong choices turn red.</p>
+        <div class="sort-wrap">
+          <div class="word-bank" id="compBank"></div>
+          <div class="sort-columns" id="compColumns"></div>
+        </div>
+      </section>
+
+      <section class="section" id="sort-superlative">
+        <div class="section-label">06 / SORT THE WORDS</div>
+        <h2>Put each adjective into the correct superlative column</h2>
+        <p class="section-intro">The idea is the same: choose a word, then place it into the correct formation pattern.</p>
+        <div class="sort-wrap">
+          <div class="word-bank" id="supBank"></div>
+          <div class="sort-columns" id="supColumns"></div>
+        </div>
+      </section>
+
+      <section class="section" id="elephant-fix">
+        <div class="section-label">07 / FIND AND REPAIR</div>
+        <h2>Spot the mistakes in the elephant text</h2>
+        <p class="section-intro">The mistakes are hidden in the text itself. Read carefully, click the wrong form when you find it, then choose the best correction.</p>
+        <div class="mistake-panel">
+          <div>
+            <div class="mistake-text" id="elephantText"></div>
+            <p style="font-size:22px;color:#8b6a4c;margin-top:14px">Tap the wrong phrase only when you have found it yourself.</p>
+          </div>
+          <div class="mascot-card">
+            <img src="assets/elephant.png" alt="Friendly elephant reading a book" style="max-width:420px;mix-blend-mode:multiply">
+            <div class="options-box" id="elephantOptions"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="extra-patterns">
+        <div class="section-label">08 / MORE PATTERNS</div>
+        <h2>As...as, different from, and stronger comparisons</h2>
+        <div class="grid-2">
+          <div class="soft-card rule-card">
+            <h3>Equal or unequal?</h3>
+            <p>Use <b>as + adjective + as</b> for equal quality, and <b>not as / not so + adjective + as</b> for difference.</p>
+            <span class="note-good">✓ The rabbits are <b>as expensive as</b> the guinea pigs.</span>
+            <span class="note-good">✓ The kittens <b>aren’t as cheap as</b> the guinea pigs.</span>
+          </div>
+          <div class="soft-card rule-card">
+            <h3>The same, similar, different</h3>
+            <p>Use nouns or pronouns after these expressions.</p>
+            <span class="note-bad">✕ Don’t say <b>They are the same expensive</b> or <b>We are different tall</b>.</span>
+            <span class="note-good">✓ Say <b>They are the same price</b> and <b>We are different heights</b>.</span>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:20px">
+          <div class="soft-card rule-card">
+            <h3>Making comparisons stronger or weaker</h3>
+            <p>Use <b>much</b>, <b>a lot</b> and <b>far</b> to make a comparison stronger. Use <b>a bit</b>, <b>slightly</b> and <b>a little</b> to make it weaker.</p>
+            <span class="note-good">✓ The tortoise is <b>much more expensive</b> than the other animals.</span>
+            <span class="note-good">✓ My sister is <b>a bit younger</b> than me.</span>
+          </div>
+          <div class="soft-card rule-card">
+            <h3>Strengthening superlatives</h3>
+            <p>Use <b>by far</b> for a very strong superlative, and <b>one of / among</b> for a softer idea.</p>
+            <span class="note-good">✓ Fredrik is <b>by far the tallest</b> student in our class.</span>
+            <span class="note-good">✓ This is <b>one of the best</b> hospitals in the country.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="talk-cars">
+        <div class="section-label">09 / LET’S TALK</div>
+        <h2>Speaking cards about cars</h2>
+        <div class="prompt-grid">
+          <div class="prompt-card">
+            <h3>When it comes to long-distance road trips, is it better to travel in a spacious SUV or a fast sports coupé?</h3>
+            <div class="chips"><span class="tag">practical — практичний</span><span class="tag">exhausting — виснажливий</span><span class="tag">spacious — просторий</span></div>
+            <div class="target"><b>Target structure:</b> <code>...is considerably more [adjective] than..., especially when...</code></div>
+            <textarea placeholder="Your ideas or speaking notes..."></textarea>
+          </div>
+          <div class="prompt-card">
+            <h3>Classic American muscle cars vs. modern electric supercars: which ones give a better driving experience, and why?</h3>
+            <div class="chips"><span class="tag">soulful — душевний</span><span class="tag">raw — неприборканий</span><span class="tag">predictable — передбачуваний</span></div>
+            <div class="target"><b>Target structure:</b> <code>...is infinitely more [adjective] than..., even though...</code></div>
+            <textarea placeholder="Your ideas or speaking notes..."></textarea>
+          </div>
+          <div class="prompt-card">
+            <h3>How does driving a manual transmission car compare to driving an automatic, especially for someone who genuinely loves cars?</h3>
+            <div class="chips"><span class="tag">engaging — захопливий</span><span class="tag">convenient — зручний</span><span class="tag">responsive — чутливий</span></div>
+            <div class="target"><b>Target structure:</b> <code>Even though an automatic is infinitely more [adjective] in heavy traffic, a manual is far more [adjective] because...</code></div>
+            <textarea placeholder="Your ideas or speaking notes..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="mcq-test">
+        <div class="section-label">10 / GRAMMAR CHALLENGE</div>
+        <h2>Choose the best answer</h2>
+        <div class="quiz-list" id="quizList"></div>
+      </section>
+
+      <section class="section" id="talk-animals">
+        <div class="section-label">11 / LET’S TALK</div>
+        <h2>Speaking cards about animals</h2>
+        <div class="prompt-grid">
+          <div class="prompt-card">
+            <h3>How does an animal’s life in the wild compare to living in a modern zoo or sanctuary?</h3>
+            <div class="chips"><span class="tag">harsh — суворий</span><span class="tag">secure — безпечний</span><span class="tag">restrictive — обмежувальний</span></div>
+            <div class="target"><b>Target structure:</b> <code>The [comparative] a wild habitat becomes, the [comparative] it is for... to...</code></div>
+            <textarea placeholder="Your ideas or speaking notes..."></textarea>
+          </div>
+          <div class="prompt-card">
+            <h3>How does owning a high-maintenance exotic pet compare to having an independent pet like a cat?</h3>
+            <div class="chips"><span class="tag">demanding — вимогливий</span><span class="tag">rewarding — той, що приносить віддачу</span><span class="tag">time-consuming — затратний за часом</span></div>
+            <div class="target"><b>Target structure:</b> <code>The more [adjective] a pet is, the more [adjective] ...</code></div>
+            <textarea placeholder="Your ideas or speaking notes..."></textarea>
+          </div>
+          <div class="prompt-card">
+            <h3>Why do some people prefer adopting a rescue dog with a difficult past rather than buying a purebred puppy?</h3>
+            <div class="chips"><span class="tag">loyal — вірний</span><span class="tag">unpredictable — непередбачуваний</span><span class="tag">grateful — вдячний</span></div>
+            <div class="target"><b>Target structure:</b> <code>Even though rescue dogs can be slightly more [adjective] at first, they often turn out to be the [superlative] companions.</code></div>
+            <textarea placeholder="Your ideas or speaking notes..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ford-fix">
+        <div class="section-label">12 / FIND AND REPAIR</div>
+        <h2>Fix the race article</h2>
+        <p class="section-intro">Again, nothing is highlighted at the start. Read closely, click the phrase you believe is wrong, and choose the best repair.</p>
+        <div class="mistake-panel">
+          <div>
+            <div class="mistake-text" id="fordText"></div>
+          </div>
+          <div class="soft-card">
+            <div class="options-box" id="fordOptions"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="results">
+        <div class="section-label">13 / HOMEWORK RESULTS</div>
+        <h2>Ready to send it to your teacher?</h2>
+        <p class="section-intro">Check your progress, add your name and save your page as a PDF.</p>
+        <div class="results-grid">
+          <div class="result-box"><strong id="correctBox">0 / 87</strong><span>Correct answers</span></div>
+          <div class="result-box"><strong id="accuracyBox">0%</strong><span>Accuracy</span></div>
+          <div class="result-box"><strong id="answeredBox">0 / 87</strong><span>Answered tasks</span></div>
+        </div>
+        <div class="field">
+          <label for="studentName">Your first and last name</label>
+          <input id="studentName" type="text" placeholder="First and last name">
+        </div>
+        <div class="results-actions">
+          <button class="button button-solid" onclick="window.print()">Print / save as PDF</button>
+          <button class="button button-soft" id="resetBtn">Start everything again</button>
+        </div>
+        <p class="fine-print">Tip: after finishing the tasks, click <b>Print / save as PDF</b> and choose <b>Save as PDF</b> in your browser. The progress cards below are shown as fractions, for example <b>1 / 87</b>.</p>
+      </section>
     </main>
   </div>
 
   <footer>Made with care for curious minds · <b>blablabear school</b> 🧸</footer>
-  <div id="toast" role="status" aria-live="polite" class="toast"></div>
-  <div id="print-report" aria-hidden="true"></div>
-  <script src="assets/app.js"></script>
+
+<script>
+(() => {
+  const state = { answered: new Set(), correct: new Set(), total: 87 };
+  const progressFill = document.getElementById('progressFill');
+  const sidebarScore = document.getElementById('sidebarScore');
+  const correctBox = document.getElementById('correctBox');
+  const answeredBox = document.getElementById('answeredBox');
+  const accuracyBox = document.getElementById('accuracyBox');
+
+  function markAnswer(id, isCorrect){
+    state.answered.add(id);
+    if(isCorrect) state.correct.add(id); else state.correct.delete(id) && null;
+    renderProgress();
+  }
+  function renderProgress(){
+    const answered = state.answered.size;
+    const correct = state.correct.size;
+    const accuracy = answered ? Math.round((correct/answered)*100) : 0;
+    progressFill.style.width = `${Math.round(answered/state.total*100)}%`;
+    sidebarScore.textContent = `${answered} / ${state.total} answered · ${correct} correct`;
+    correctBox.textContent = `${correct} / ${state.total}`;
+    answeredBox.textContent = `${answered} / ${state.total}`;
+    accuracyBox.textContent = `${accuracy}%`;
+  }
+
+  // Active nav helper
+  const sectionEls = [...document.querySelectorAll('.section')];
+  const navLinks = [...document.querySelectorAll('#sideNav a')];
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  },{rootMargin:'-35% 0px -55% 0px', threshold:0});
+  sectionEls.forEach(s => obs.observe(s));
+
+  // Comparative sort
+  const comparativeWords = [
+    {word:'small',cat:'er',form:'smaller'}, {word:'young',cat:'er',form:'younger'}, {word:'high',cat:'er',form:'higher'}, {word:'fast',cat:'er',form:'faster'},
+    {word:'late',cat:'r',form:'later'}, {word:'nice',cat:'r',form:'nicer'}, {word:'wide',cat:'r',form:'wider'}, {word:'large',cat:'r',form:'larger'},
+    {word:'big',cat:'double',form:'bigger'}, {word:'fat',cat:'double',form:'fatter'}, {word:'hot',cat:'double',form:'hotter'}, {word:'thin',cat:'double',form:'thinner'},
+    {word:'dry',cat:'y',form:'drier'}, {word:'happy',cat:'y',form:'happier'}, {word:'early',cat:'y',form:'earlier'}, {word:'friendly',cat:'y',form:'friendlier'},
+    {word:'useful',cat:'more',form:'more / less useful'}, {word:'expensive',cat:'more',form:'more / less expensive'}, {word:'interesting',cat:'more',form:'more / less interesting'}, {word:'beautiful',cat:'more',form:'more / less beautiful'},
+    {word:'bad',cat:'irregular',form:'worse'}, {word:'good',cat:'irregular',form:'better'}, {word:'far',cat:'irregular',form:'farther / further'}, {word:'well',cat:'irregular',form:'better'}
+  ];
+  const superlativeWords = [
+    {word:'small',cat:'est',form:'the smallest'}, {word:'young',cat:'est',form:'the youngest'}, {word:'high',cat:'est',form:'the highest'}, {word:'fast',cat:'est',form:'the fastest'},
+    {word:'late',cat:'st',form:'the latest'}, {word:'nice',cat:'st',form:'the nicest'}, {word:'wide',cat:'st',form:'the widest'}, {word:'large',cat:'st',form:'the largest'},
+    {word:'big',cat:'double',form:'the biggest'}, {word:'fat',cat:'double',form:'the fattest'}, {word:'hot',cat:'double',form:'the hottest'}, {word:'thin',cat:'double',form:'the thinnest'},
+    {word:'dry',cat:'y',form:'the driest'}, {word:'happy',cat:'y',form:'the happiest'}, {word:'early',cat:'y',form:'the earliest'}, {word:'friendly',cat:'y',form:'the friendliest'},
+    {word:'useful',cat:'most',form:'the most / the least useful'}, {word:'expensive',cat:'most',form:'the most / the least expensive'}, {word:'interesting',cat:'most',form:'the most / the least interesting'}, {word:'beautiful',cat:'most',form:'the most / the least beautiful'},
+    {word:'bad',cat:'irregular',form:'the worst'}, {word:'good',cat:'irregular',form:'the best'}, {word:'far',cat:'irregular',form:'the farthest / the furthest'}, {word:'well',cat:'irregular',form:'the best'}
+  ];
+  function setupSort(words, bankId, columnsId, prefix, labels){
+    const bank = document.getElementById(bankId);
+    const columns = document.getElementById(columnsId);
+    let selected = null;
+    bank.innerHTML = '';
+    words.forEach(item => {
+      const chip = document.createElement('button');
+      chip.className = 'chip';
+      chip.textContent = item.word;
+      chip.dataset.word = item.word;
+      chip.addEventListener('click', () => {
+        if(chip.dataset.locked) return;
+        [...bank.querySelectorAll('.chip')].forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        selected = {item, chip};
+      });
+      bank.appendChild(chip);
+    });
+    columns.innerHTML = '';
+    labels.forEach(col => {
+      const wrap = document.createElement('div');
+      wrap.className = 'sort-col';
+      wrap.innerHTML = `<h3>${col.title}</h3><div class="dropnote">Tap this column after selecting a word.</div><div class="sort-list"></div>`;
+      wrap.addEventListener('click', () => {
+        if(!selected) return;
+        const {item, chip} = selected;
+        chip.classList.remove('selected');
+        const taskId = `${prefix}-${item.word}`;
+        if(item.cat === col.key){
+          chip.dataset.locked = '1';
+          chip.className = 'result-chip';
+          chip.textContent = `${item.word} → ${item.form}`;
+          wrap.querySelector('.sort-list').appendChild(chip);
+          markAnswer(taskId, true);
+        } else {
+          chip.classList.add('wrong');
+          markAnswer(taskId, false);
+          chip.dataset.locked = '1';
+          setTimeout(()=> chip.remove(), 900);
+        }
+        selected = null;
+      });
+      columns.appendChild(wrap);
+    });
+  }
+  setupSort(comparativeWords,'compBank','compColumns','comp',[
+    {key:'er',title:'+ -er'}, {key:'r',title:'+ -r (ends in -e)'}, {key:'double',title:'Double consonant + -er'}, {key:'y',title:'-y → -ier'}, {key:'more',title:'more / less + adjective'}, {key:'irregular',title:'Irregular'}
+  ]);
+  setupSort(superlativeWords,'supBank','supColumns','sup',[
+    {key:'est',title:'the + -est'}, {key:'st',title:'the + -st (ends in -e)'}, {key:'double',title:'Double consonant + -est'}, {key:'y',title:'-y → -iest'}, {key:'most',title:'the most / the least + adjective'}, {key:'irregular',title:'Irregular'}
+  ]);
+
+  function renderFixText(targetId, optionsId, prefix, data, introTitle){
+    const target = document.getElementById(targetId);
+    const optionBox = document.getElementById(optionsId);
+    optionBox.innerHTML = `<div class="options-placeholder"><div><h3>${introTitle}</h3><p>Click a wrong form in the text to see three repair options.</p></div></div>`;
+    target.innerHTML = data.parts.map((part, idx) => {
+      if(typeof part === 'string') return part;
+      return `<span class="spot" data-spot="${part.id}">${part.wrong}</span>`;
+    }).join('');
+
+    target.querySelectorAll('.spot').forEach(el => {
+      el.addEventListener('click', () => {
+        if(el.dataset.done) return;
+        target.querySelectorAll('.spot').forEach(s => s.classList.remove('active'));
+        el.classList.add('active');
+        const item = data.map[el.dataset.spot];
+        optionBox.innerHTML = `<h3>Choose the best correction</h3><p>Read the sentence again and pick the best repair.</p>`;
+        item.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = String.fromCharCode(65+i) + ') ' + opt;
+          btn.addEventListener('click', () => {
+            const taskId = `${prefix}-${item.id}`;
+            if(opt === item.correct){
+              el.textContent = item.correct;
+              el.classList.remove('active','wrong');
+              el.classList.add('correct');
+              el.dataset.done = '1';
+              markAnswer(taskId, true);
+              optionBox.innerHTML = `<h3>Great!</h3><p>You repaired the phrase correctly.</p><span class="note-good">✓ ${item.correct}</span>`;
+            } else {
+              el.classList.remove('active');
+              el.classList.add('wrong');
+              el.dataset.done = '1';
+              markAnswer(taskId, false);
+              optionBox.innerHTML = `<h3>Not this time</h3><p>The task is now marked. Compare your choice with the correct form.</p><span class="note-bad">✕ ${item.wrong}</span><span class="note-good">✓ ${item.correct}</span>`;
+            }
+          });
+          optionBox.appendChild(btn);
+        });
+      });
+    });
+  }
+
+  const elephantData = {
+    parts:[
+      'We only have four working elephants here at Songklan so it is ',
+      {id:'1',wrong:'more small'},
+      ' than the other elephant farms in the area. The largest elephant farm in this part of Thailand has 30 elephants! The four elephants here have different backgrounds and personalities. Mao-Mao travelled ',
+      {id:'2',wrong:'the most far'},
+      '; he came from Chiang Rai in the north of the country. Changra is ',
+      {id:'3',wrong:'the goodest'},
+      ' worker, he loves lifting wood. But he\'s very greedy. He eats a lot more than the others! Selma is ',
+      {id:'4',wrong:'the most bad'},
+      ' worker, she\'s very lazy. She\'s only eighteen years old but each year she gets lazier and ',
+      {id:'5',wrong:'more lazier'},
+      '! Tanan is ',
+      {id:'6',wrong:'friendlyer'},
+      ' than the other elephants; she really loves people.'
+    ],
+    map:{
+      '1':{id:'1',wrong:'more small',correct:'smaller',options:['smaller','smallest','more smaller']},
+      '2':{id:'2',wrong:'the most far',correct:'the farthest',options:['the farthest','farer','more far']},
+      '3':{id:'3',wrong:'the goodest',correct:'the best',options:['the better','the best','the most good']},
+      '4':{id:'4',wrong:'the most bad',correct:'the worst',options:['the baddest','the worst','worse']},
+      '5':{id:'5',wrong:'more lazier',correct:'lazier',options:['most lazy','lazier','more lazy']},
+      '6':{id:'6',wrong:'friendlyer',correct:'friendlier',options:['friendlier','friendly-est','more friendlyer']}
+    }
+  };
+  renderFixText('elephantText','elephantOptions','elephant',elephantData,'Little grammar safari');
+
+  const quizData = [
+    {part:'Part 1. Ford v Ferrari',q:'1. During the 1966 Le Mans race, the Ford GT40 Mk II proved to be _________ than many of its competitors, helping Ford achieve a historic victory.',opts:['A) significantly more competitive','B) much competitiver','C) by far the most competitive','D) as competitive'],answer:0},
+    {q:'2. Ken Miles understood that, with all other factors being equal, _________ the car was, the easier it would be to improve its acceleration.',opts:['A) the lightest','B) lighter','C) the lighter','D) as light'],answer:2},
+    {q:'3. After the failed Ferrari acquisition, beating the Italian company became _________ goal for Henry Ford II.',opts:['A) the more important','B) by far the most important','C) much more importantly','D) the importantest'],answer:1},
+    {q:'4. While Ferrari\'s V12 engines were technically sophisticated, Ford\'s 7.0-litre V8 was _________ on straightaways.',opts:['A) nowhere near as powerful','B) far more powerful','C) the most powerfully','D) much powerful'],answer:1},
+    {q:'5. Carroll Shelby knew that finding a driver _________ Ken Miles would be nearly impossible before the race in France.',opts:['A) as skilled as','B) more skilled that','C) the most skilled than','D) so skilled like'],answer:0},
+    {q:'6. The brake rotors on the GT40 heated up _________ during night laps than the engineers had initially calculated.',opts:['A) far more rapidly','B) much rapidlier','C) the most rapidly','D) as rapid'],answer:0},
+    {q:'7. Ford\'s decision to arrange a photo finish at Le Mans in 1966 led to one of _________ results in motorsport history.',opts:['A) the most controversial','B) more controversial','C) the controversials','D) much controversial'],answer:0},
+    {part:'Part 2. Cars & Automotive Engineering',q:'8. Modern carbon-ceramic brakes are often _________ than traditional steel discs under demanding driving conditions, though they come at a steep price.',opts:['A) considerably more durable','B) much durabler','C) by far the most durable','D) so durable'],answer:0},
+    {q:'9. If two otherwise identical cars have the same engine power, _________ their aerodynamic drag, the easier it is for them to reach higher speeds.',opts:['A) The lowest','B) Lower','C) The lower','D) As low'],answer:2},
+    {q:'10. In my opinion, a naturally aspirated V10 engine sounds _________ than a modern turbocharged hybrid powertrain.',opts:['A) far better','B) much more good','C) the best','D) far well'],answer:0},
+    {q:'11. Thanks to instant torque, many high-performance electric vehicles accelerate off the line _________ than conventional petrol-powered cars of similar size.',opts:['A) significantly more quickly','B) much more quick','C) the quickest','D) as quick'],answer:0},
+    {q:'12. Among all classic American muscle cars, the 1969 Dodge Charger remains one of _________ icons ever built.',opts:['A) the most recognizable','B) more recognizable','C) the recognizablest','D) far recognizable'],answer:0},
+    {q:'13. Driving a rear-wheel-drive sports car in heavy rain is _________ than driving it on a dry road.',opts:['A) far trickier','B) far trickiest','C) the trickiest','D) tricky as'],answer:0},
+    {q:'14. Even the _________ luxury SUVs struggle to match the cornering stability of a low-slung sports coupé.',opts:['A) most advanced','B) more advanced','C) advancest','D) much advanced'],answer:0},
+    {part:'Part 3. Animals & Wildlife',q:'15. The peregrine falcon is _________ animal on Earth, reaching speeds of over 300 km/h during its hunting dive.',opts:['A) by far the fastest','B) much faster','C) the most fast','D) faster than'],answer:0},
+    {q:'16. Chimpanzees and bonobos are genetically _________ to humans than gorillas are.',opts:['A) far closer','B) much more close','C) the closest','D) as close'],answer:0},
+    {q:'17. _________ an animal\'s natural habitat becomes, the harder it is for predators to find enough prey.',opts:['A) The more fragmented','B) The most fragmented','C) More fragmented','D) Fragmenteder'],answer:0},
+    {q:'18. A blue whale\'s heart is _________ than a human heart, weighing around 180 kilograms in some individuals.',opts:['A) considerably heavier','B) much more heavy','C) the heaviest','D) heaviest'],answer:0},
+    {q:'19. A hippopotamus is _________ than it might appear, especially when it feels threatened or is protecting its young.',opts:['A) considerably more dangerous','B) the most dangerous','C) much dangerouser','D) as dangerous'],answer:0},
+    {q:'20. The mimic octopus is _________ at disguising itself than many other marine animals, thanks to its ability to imitate different species.',opts:['A) far better','B) the best','C) more good','D) much well'],answer:0}
+  ];
+  const quizList = document.getElementById('quizList');
+  quizData.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = `${item.part ? `<div class="part-title">${item.part}</div>`:''}<h3>${item.q}</h3><div class="quiz-options"></div><div class="quiz-feedback"></div>`;
+    const ops = card.querySelector('.quiz-options');
+    const feedback = card.querySelector('.quiz-feedback');
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        if(card.dataset.done) return;
+        card.dataset.done = '1';
+        const ok = oi === item.answer;
+        btn.classList.add(ok ? 'correct' : 'wrong');
+        [...ops.children].forEach((b, bi)=> { if(bi===item.answer) b.classList.add('correct'); b.disabled = true; });
+        feedback.textContent = ok ? '✓ Correct!' : '✕ Not quite. The correct answer is highlighted.';
+        feedback.style.color = ok ? 'var(--green)' : 'var(--red)';
+        markAnswer(`quiz-${idx+1}`, ok);
+      });
+      ops.appendChild(btn);
+    });
+    quizList.appendChild(card);
+  });
+
+  const fordData = {
+    parts:[
+      'In the 1960s, the competition between Ford and Ferrari became one of the ',{id:'1',wrong:'more intense'},' rivalries in motorsport history. Ferrari was considered ',{id:'2',wrong:'the most successful than'},' many other racing teams, while Ford was determined to prove that American cars could be just as ',{id:'3',wrong:'more competitive'},' as European ones. Henry Ford II believed that building a ',{id:'4',wrong:'more faster'},' racing car would help his company gain international recognition. However, the engineers soon realised that creating a reliable vehicle was much ',{id:'5',wrong:'difficulter'},' than they had expected. The GT40 was powerful, but its early versions were far ',{id:'6',wrong:'less stable as'},' Ferrari\'s cars when cornering at high speeds. The team understood that the ',{id:'7',wrong:'more lighter'},' the vehicle became, the easier it would be to improve its acceleration. Ken Miles was one of the ',{id:'8',wrong:'most talentedest'},' drivers on the team. His experience made him considerably ',{id:'9',wrong:'more better'},' at identifying technical problems than many other drivers. After months of testing, Ford developed a car that was significantly ',{id:'10',wrong:'more quicker'},' and more reliable than before. By 1966, the GT40 had become one of the ',{id:'11',wrong:'most fastest'},' racing cars in the world. For Ford, winning Le Mans was ',{id:'12',wrong:'by far more important'},' goal than simply selling more cars. The final race was even ',{id:'13',wrong:'more dramatic as'},' anyone had predicted, proving that success depends on much more than money alone.'
+    ],
+    map:{
+      '1':{id:'1',wrong:'more intense',correct:'the most intense',options:['the intense','the most intense','intenser']},
+      '2':{id:'2',wrong:'the most successful than',correct:'more successful than',options:['most successful of','more successful than','the successful than']},
+      '3':{id:'3',wrong:'more competitive',correct:'competitive',options:['competitive','the most competitive','competitiver']},
+      '4':{id:'4',wrong:'more faster',correct:'faster',options:['more fast','faster','the fastest']},
+      '5':{id:'5',wrong:'difficulter',correct:'more difficult',options:['more difficult','difficulter','most difficult']},
+      '6':{id:'6',wrong:'less stable as',correct:'less stable than',options:['less stable than','least stable as','less stably than']},
+      '7':{id:'7',wrong:'more lighter',correct:'lighter',options:['lighter','the lighter','more light']},
+      '8':{id:'8',wrong:'most talentedest',correct:'most talented',options:['the talentedest','most talented','more talentedest']},
+      '9':{id:'9',wrong:'more better',correct:'better',options:['more good','better','best']},
+      '10':{id:'10',wrong:'more quicker',correct:'quicker',options:['quicker','more quick','the quickest']},
+      '11':{id:'11',wrong:'most fastest',correct:'fastest',options:['the fastest','fastest','more fastest']},
+      '12':{id:'12',wrong:'by far more important',correct:'by far the most important',options:['by far the important','by far the most important','more importantly']},
+      '13':{id:'13',wrong:'more dramatic as',correct:'more dramatic than',options:['the most dramatic as','more dramatic than','dramatic as']}
+    }
+  };
+  renderFixText('fordText','fordOptions','ford',fordData,'Race-article repair');
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    if(confirm('Clear all current answers and start again?')) window.location.reload();
+  });
+
+  renderProgress();
+})();
+</script>
 </body>
 </html>
