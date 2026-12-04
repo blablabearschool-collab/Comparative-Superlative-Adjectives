@@ -22,10 +22,10 @@
       --shadow:0 14px 40px rgba(91,61,32,.08);
       --radius:28px;
       --radius-sm:18px;
-      --fs-body:24px;
+      --fs-body:20px;
       --fs-small:20px;
-      --fs-h1:76px;
-      --fs-h2:58px;
+      --fs-h1:72px;
+      --fs-h2:54px;
       --fs-h3:36px;
       --fs-number:17px;
     }
@@ -50,11 +50,11 @@
     .topbar-inner{max-width:1600px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{display:flex;align-items:center;gap:16px;font-weight:900;letter-spacing:.08em}
     .brand-badge{width:72px;height:72px;border-radius:50%;overflow:hidden;border:3px solid rgba(156,106,51,.25);background:#fff}
-    .brand-title{font-size:22px;line-height:1.1}
+    .brand-title{font-size:18px;line-height:1.1}
     .jump{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
     .jump a{padding:10px 16px;border:2px solid rgba(156,106,51,.25);border-radius:999px;font-size:16px;font-weight:800;color:var(--accent)}
     .hero{max-width:1600px;margin:0 auto;padding:26px 28px 32px}
-    .hero-strip{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;text-transform:uppercase;letter-spacing:.16em;font-size:18px;color:#8b6a43;font-weight:900;margin:8px 4px 18px}
+    .hero-strip{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;text-transform:uppercase;letter-spacing:.16em;font-size:15px;color:#8b6a43;font-weight:900;margin:8px 4px 18px}
     .hero-body{display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:center}
     .hero-copy{
       background:radial-gradient(circle at left top, #fffdf7 0, #fff6e9 38%, #f8edd5 100%);
@@ -70,148 +70,193 @@
     .hero-copy:before{
       content:"";position:absolute;inset:auto auto 0 -120px;width:330px;height:330px;border-radius:50%;background:rgba(214,190,149,.18)
     }
-    .eyebrow{font-size:18px;text-transform:uppercase;letter-spacing:.18em;color:#976f45;font-weight:900;margin:0 0 18px;position:relative;z-index:1}
+    .eyebrow{font-size:15px;text-transform:uppercase;letter-spacing:.18em;color:#976f45;font-weight:900;margin:0 0 18px;position:relative;z-index:1}
     h1,h2,h3{font-family: Georgia, "Times New Roman", serif;line-height:1.03;margin:0 0 16px;color:#4f3522}
     h1{font-size:var(--fs-h1);max-width:10ch;position:relative;z-index:1}
     h1 span{font-style:italic;color:#a07394}
-    .lead{font-size:34px;max-width:18ch;color:#674d3a;position:relative;z-index:1;margin:12px 0 24px}
+    .lead{font-size:30px;max-width:18ch;color:#674d3a;position:relative;z-index:1;margin:12px 0 24px}
     .button-row{display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
-    .button{display:inline-flex;align-items:center;justify-content:center;padding:18px 30px;border-radius:999px;border:2px solid var(--accent);font-weight:900;font-size:28px;cursor:pointer;transition:.2s}
+    .button{display:inline-flex;align-items:center;justify-content:center;padding:18px 30px;border-radius:999px;border:2px solid var(--accent);font-weight:900;font-size:24px;cursor:pointer;transition:.2s}
     .button-solid{background:var(--accent);color:#fff4e4;box-shadow:0 10px 22px rgba(156,106,51,.18)}
     .button-soft{background:transparent;color:var(--accent)}
     .hero-tags{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1}
-    .tag{padding:10px 16px;border:2px dashed rgba(156,106,51,.35);border-radius:999px;font-size:20px;font-weight:800;color:#7d5d3f;background:rgba(255,255,255,.4)}
+    .tag{padding:10px 16px;border:2px dashed rgba(156,106,51,.35);border-radius:999px;font-size:16px;font-weight:800;color:#7d5d3f;background:rgba(255,255,255,.4)}
     .hero-visual{display:flex;flex-direction:column;gap:18px;align-items:center}
     .circle-frame{width:min(100%,650px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:14px solid rgba(255,255,255,.75);background:#fff;box-shadow:var(--shadow)}
     .circle-frame img{width:100%;height:100%;object-fit:cover}
-    .hero-note{font-size:28px;color:#7d634e;font-style:italic}
+    .hero-note{font-size:24px;color:#7d634e;font-style:italic}
 
-    .page{max-width:1600px;margin:0 auto;padding:10px 28px 80px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px}
-    .sidebar{position:sticky;top:112px;align-self:start;background:rgba(239,228,199,.65);border:2px solid rgba(180,145,98,.24);border-radius:28px;padding:20px;box-shadow:var(--shadow)}
-    .sidebar h3{font-size:26px;margin-bottom:14px;letter-spacing:.14em;text-transform:uppercase;font-family:inherit;color:#84592c}
-    .side-nav{display:grid;gap:10px}
-    .side-nav a{display:flex;gap:14px;align-items:center;padding:12px 10px;border-radius:18px;font-size:20px;font-weight:800;color:#654a36}
+    .page{max-width:1600px;margin:0 auto;padding:10px 14px 80px 24px;display:grid;grid-template-columns:244px minmax(0,1fr);gap:20px}
+    .sidebar{position:sticky;top:112px;align-self:start;background:rgba(239,228,199,.65);border:2px solid rgba(180,145,98,.24);border-radius:28px;padding:14px;box-shadow:var(--shadow);max-height:calc(100dvh - 124px);overflow:auto}
+    .sidebar h3{font-size:22px;margin-bottom:14px;letter-spacing:.14em;text-transform:uppercase;font-family:inherit;color:#84592c}
+    .side-nav{display:grid;gap:4px}
+    .side-nav a{display:flex;gap:8px;align-items:center;padding:6px;border-radius:14px;font-size:16px;font-weight:800;color:#654a36}
     .side-nav a:hover,.side-nav a.active{background:#fff7eb}
-    .side-nav span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid rgba(156,106,51,.26);font-size:15px;color:#9c6a33}
+    .side-nav span{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;border:2px solid rgba(156,106,51,.26);font-size:15px;color:#9c6a33}
     .side-progress{margin-top:22px;padding-top:18px;border-top:2px solid rgba(156,106,51,.16);display:grid;gap:10px}
-    .side-progress b{font-size:24px}
+    .side-progress b{font-size:20px}
     .track{height:12px;background:#fff7e9;border-radius:999px;overflow:hidden;border:1px solid rgba(156,106,51,.14)}
     .track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8864a,#6fae7d);transition:.3s}
-    .main{display:grid;gap:24px}
-    .section{background:rgba(255,251,243,.72);border:2px solid rgba(180,145,98,.26);border-radius:38px;padding:34px;box-shadow:var(--shadow);scroll-margin-top:110px}
-    .section-label{font-size:19px;letter-spacing:.18em;text-transform:uppercase;color:#8f693f;font-weight:900;margin-bottom:10px}
+    .main{display:grid;gap:24px;min-width:0}
+    .section{background:rgba(255,251,243,.72);border:2px solid rgba(180,145,98,.26);border-radius:38px;padding:30px 18px 30px 28px;box-shadow:var(--shadow);scroll-margin-top:110px}
+    .section-label{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#8f693f;font-weight:900;margin-bottom:10px}
     .section h2{font-size:var(--fs-h2);margin-bottom:18px}
-    .section-intro{font-size:34px;color:#725844;max-width:36ch;margin-bottom:24px}
+    .section-intro{font-size:30px;color:#725844;max-width:36ch;margin-bottom:24px}
     .soft-card{background:var(--card);border:2px solid rgba(180,145,98,.26);border-radius:28px;padding:24px;box-shadow:0 10px 30px rgba(91,61,32,.04)}
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
     .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
     .rule-card{height:100%}
-    .rule-card h3{font-size:32px;margin-bottom:10px}
-    .rule-card p,.rule-card li{font-size:26px;color:#5f4837}
+    .rule-card h3{font-size:28px;margin-bottom:10px}
+    .rule-card p,.rule-card li{font-size:22px;color:#5f4837}
     .rule-card ul{padding-left:24px;margin:0}
-    .note-good,.note-bad{padding:14px 18px;border-radius:18px;font-weight:800;display:block;margin-top:14px;font-size:25px}
+    .note-good,.note-bad{padding:14px 18px;border-radius:18px;font-weight:800;display:block;margin-top:14px;font-size:21px}
     .note-good{background:var(--green-bg);color:var(--green);border:2px solid rgba(47,138,87,.18)}
     .note-bad{background:var(--red-bg);color:var(--red);border:2px solid rgba(180,75,67,.18)}
-    .quote-block{padding:22px 28px;border-radius:26px;background:#fffaf1;border:2px solid rgba(156,106,51,.22);font-size:34px;font-weight:800;line-height:1.35;color:#4e3522}
+    .quote-block{padding:22px 28px;border-radius:26px;background:#fffaf1;border:2px solid rgba(156,106,51,.22);font-size:30px;font-weight:800;line-height:1.35;color:#4e3522}
     .quote-block .emph-blue{color:#284f7c}
     .quote-block .emph-gold{color:#9c6a33}
     .blend-stage{background:linear-gradient(180deg,#faf7ef 0,#efe4c7 100%);border-radius:32px;padding:18px;border:2px solid rgba(180,145,98,.18)}
     .blend-stage img{width:100%;border-radius:24px;mix-blend-mode:multiply}
 
     table.pretty{width:100%;border-collapse:collapse;overflow:hidden;border-radius:24px;border:2px solid rgba(180,145,98,.22);background:#fffdf8}
-    table.pretty th,table.pretty td{padding:16px 18px;border-bottom:1px solid rgba(180,145,98,.18);vertical-align:top;font-size:23px}
-    table.pretty th{background:#efe4c7;text-align:left;font-size:22px;text-transform:uppercase;letter-spacing:.08em;color:#805f3b}
+    table.pretty th,table.pretty td{padding:16px 18px;border-bottom:1px solid rgba(180,145,98,.18);vertical-align:top;font-size:19px}
+    table.pretty th{background:#efe4c7;text-align:left;font-size:18px;text-transform:uppercase;letter-spacing:.08em;color:#805f3b}
     table.pretty tr:last-child td{border-bottom:none}
     table.pretty td strong{color:#493121}
 
-    .mistake-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
-    .mistake-text{font-family:Georgia,"Times New Roman",serif;font-size:31px;line-height:1.65;background:#fffaf1;border-radius:28px;padding:24px;border:2px solid rgba(180,145,98,.22)}
+    .mistake-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,30%);gap:12px;align-items:stretch}
+    #elephant-fix .section-intro,#ford-fix .section-intro{max-width:55ch}
+    .mistake-text{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.65;background:#fffaf1;border-radius:28px;padding:20px;border:2px solid rgba(180,145,98,.22)}
     .mistake-text .spot{display:inline;border-radius:14px;padding:.05em .12em;cursor:pointer;transition:.18s;white-space:normal}
     .mistake-text .spot:hover{background:rgba(156,106,51,.10)}
     .mistake-text .spot.active{background:#f2e2c7;box-shadow:inset 0 0 0 2px rgba(156,106,51,.22)}
     .mistake-text .spot.correct{background:var(--green-bg);color:var(--green);font-weight:700}
     .mistake-text .spot.wrong{background:var(--red-bg);color:var(--red);font-weight:700}
-    .options-box{background:#fffaf1;border-radius:24px;padding:22px;border:2px solid rgba(180,145,98,.22);display:grid;gap:12px;min-height:220px}
-    .options-box h3{font-size:30px;margin:0 0 4px}
-    .options-box p{font-size:24px;color:#6c5543;margin:0}
-    .option-btn{padding:16px 18px;border-radius:18px;border:2px solid rgba(156,106,51,.22);background:#fff;font-size:25px;text-align:left;font-weight:800;color:#5d4430;cursor:pointer}
+    .repair-rail{position:relative;min-width:0}
+    .repair-rail:has(.options-box:not([hidden])) .mascot-card{visibility:hidden}
+    .options-box{position:absolute;inset-inline:0;z-index:2;background:#fffaf1;border-radius:22px;padding:14px;
+      border:2px solid rgba(180,145,98,.38);display:grid;gap:9px;overflow:auto;box-shadow:var(--shadow)}
+    .options-box[hidden],.prompt-content[hidden]{display:none}
+    .options-box h3{padding-right:30px}
+    .options-box .note-bad,.options-box .note-good{margin-top:0;padding:8px 10px}
+    .repair-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;
+      background:var(--soft);color:var(--text);font:inherit;cursor:pointer}
+    .repair-hint{font-size:17px;color:#8b6a4c;margin-top:12px}
+    .options-box h3{font-size:26px;margin:0 0 4px}
+    .options-box p{font-size:20px;color:#6c5543;margin:0}
+    .option-btn{padding:9px 12px;border-radius:18px;border:2px solid rgba(156,106,51,.22);background:#fff;font-size:21px;text-align:left;font-weight:800;color:#5d4430;cursor:pointer}
     .option-btn:hover{background:#fff5e5}
-    .options-placeholder{display:grid;place-items:center;text-align:center;color:#8c715a}
     .mascot-card{background:#efe0bf;border-radius:28px;padding:24px;border:2px solid rgba(180,145,98,.22)}
-    .mascot-card img{max-width:100%;margin:0 auto 18px}
-    .mascot-card p{font-size:22px;color:#805f45}
+    .mascot-card img{width:100%;margin:auto;mix-blend-mode:multiply}
+    .mascot-card p{font-size:18px;color:#805f45}
 
     .sort-wrap{display:grid;gap:18px}
     .word-bank{display:flex;flex-wrap:wrap;gap:12px;padding:20px;background:#fffaf1;border:2px solid rgba(180,145,98,.22);border-radius:24px;min-height:82px}
-    .chip{padding:12px 16px;border-radius:999px;border:2px solid rgba(156,106,51,.2);background:#fff;font-size:24px;font-weight:800;color:#5d4430;cursor:pointer;user-select:none;transition:.15s}
+    .chip{padding:12px 16px;border-radius:999px;border:2px solid rgba(156,106,51,.2);background:#fff;font-size:20px;font-weight:800;color:#5d4430;cursor:grab;user-select:none;touch-action:none;transition:.15s}
     .chip.selected{outline:4px solid rgba(156,106,51,.14)}
     .chip.correct{background:var(--green-bg);border-color:rgba(47,138,87,.22);color:var(--green)}
     .chip.wrong{background:var(--red-bg);border-color:rgba(180,75,67,.22);color:var(--red)}
-    .sort-columns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-    .sort-col{background:#fffdf8;border:2px solid rgba(180,145,98,.22);border-radius:24px;padding:18px;min-height:330px}
-    .sort-col h3{font-size:28px;margin:0 0 14px;font-family:inherit;color:#6c4d31}
-    .sort-col .dropnote{font-size:20px;color:#97795d;margin-bottom:12px}
+    .sort-columns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+    .sort-wrap{container-type:inline-size}
+    @container (max-width: 1050px){
+      .sort-columns{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    @container (max-width: 560px){
+      .sort-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .sort-col{min-height:96px}
+    }
+    @container (max-width: 250px){
+      .sort-columns{grid-template-columns:1fr}
+    }
+    .sort-col.drop-target{outline:2px dashed var(--accent);background:var(--soft)}
+    .drag-preview{position:fixed;z-index:40;pointer-events:none;margin:0;transform:translate(-50%,-50%);opacity:.85}
+    .sort-col h3,.result-chip{overflow-wrap:anywhere}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .sort-col{background:#fffdf8;border:2px solid rgba(180,145,98,.22);border-radius:24px;padding:12px;min-height:148px;cursor:pointer}
+    .sort-col h3{font-size:24px;margin:0 0 14px;font-family:inherit;color:#6c4d31}
     .sort-list{display:flex;flex-direction:column;gap:10px}
-    .result-chip{padding:12px 14px;border-radius:18px;background:#e8f4ea;color:var(--green);font-size:22px;font-weight:800;border:2px solid rgba(47,138,87,.18)}
+    .result-chip{padding:12px 14px;border-radius:18px;background:#e8f4ea;color:var(--green);font-size:18px;font-weight:800;border:2px solid rgba(47,138,87,.18)}
 
     .prompt-grid{display:grid;gap:22px}
-    .prompt-card{background:#f2e7cb;border-top:3px dashed #b89163;border-bottom:3px dashed #b89163;padding:28px 22px}
-    .prompt-card h3{font-size:34px;font-family:inherit;line-height:1.24;margin-bottom:18px}
+    .prompt-card{position:relative;overflow:hidden;background:#f2e7cb;border-top:3px dashed #b89163;border-bottom:3px dashed #b89163;padding:28px 22px}
+    .prompt-card h3{font-size:30px;font-family:inherit;line-height:1.24;margin-bottom:18px}
+    .flower-button{display:flex;width:100%;min-height:82px;align-items:center;justify-content:center;gap:14px;
+      padding:8px;border:0;background:transparent;color:var(--text);font:inherit;font-weight:800;cursor:pointer}
+    .flower-button[hidden]{display:none}
+    .flower-icon{font-size:44px;line-height:1}
+    .flower-button.falling{position:absolute;z-index:1;inset:16px 0 auto;pointer-events:none;
+      animation:flower-fall .42s ease-in forwards}
+    @keyframes flower-fall{
+      to{transform:translateY(95px) rotate(25deg);opacity:0}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .flower-button.falling{animation:none;display:none}
+    }
+    @media print{
+      .flower-button,.options-box{display:none !important}
+      .prompt-content[hidden]{display:block}
+    }
     .chips{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-    .prompt-card textarea{width:100%;min-height:140px;border:2px solid rgba(180,145,98,.28);border-radius:22px;padding:18px;font:inherit;font-size:22px;resize:vertical;background:#fffdf8}
-    .target{padding:18px;border-radius:20px;border:2px solid rgba(180,145,98,.24);background:#fffdf8;font-size:22px}
+    .prompt-card textarea{width:100%;min-height:140px;border:2px solid rgba(180,145,98,.28);border-radius:22px;padding:18px;font:inherit;font-size:18px;resize:vertical;background:#fffdf8}
+    .target{overflow-wrap:anywhere;padding:18px;border-radius:20px;border:2px solid rgba(180,145,98,.24);background:#fffdf8;font-size:18px}
 
     .quiz-list{display:grid;gap:18px}
     .quiz-card{background:#fffaf1;border:2px solid rgba(180,145,98,.22);border-radius:26px;padding:22px}
-    .quiz-card h3{font-size:28px;font-family:inherit;margin:0 0 12px}
+    .quiz-card h3{font-size:24px;font-family:inherit;margin:0 0 12px}
     .quiz-options{display:grid;gap:10px}
-    .quiz-option{padding:14px 16px;border-radius:16px;border:2px solid rgba(156,106,51,.22);background:#fff;font-size:23px;cursor:pointer}
+    .quiz-option{padding:14px 16px;border-radius:16px;border:2px solid rgba(156,106,51,.22);background:#fff;font-size:19px;cursor:pointer}
     .quiz-option.correct{background:var(--green-bg);color:var(--green);border-color:rgba(47,138,87,.22)}
     .quiz-option.wrong{background:var(--red-bg);color:var(--red);border-color:rgba(180,75,67,.22)}
-    .quiz-feedback{margin-top:10px;font-size:22px;font-weight:800}
-    .part-title{font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#8c683f;font-weight:900;margin:10px 0 0}
+    .quiz-feedback{margin-top:10px;font-size:18px;font-weight:800}
+    .part-title{font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:#8c683f;font-weight:900;margin:10px 0 0}
 
     .results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0 20px}
     .result-box{padding:24px;border-radius:24px;background:#fffdf7;border:2px solid rgba(180,145,98,.24)}
-    .result-box strong{display:block;font-family:Georgia,"Times New Roman",serif;font-size:58px;line-height:1;margin-bottom:10px}
+    .result-box strong{display:block;font-family:Georgia,"Times New Roman",serif;font-size:54px;line-height:1;margin-bottom:10px}
     .field{display:grid;gap:10px;max-width:780px}
-    .field label{font-size:22px;font-weight:900}
-    .field input{padding:18px 20px;border-radius:22px;border:2px solid rgba(156,106,51,.26);font:inherit;font-size:24px;background:#fffdf8}
+    .field label{font-size:18px;font-weight:900}
+    .field input{padding:18px 20px;border-radius:22px;border:2px solid rgba(156,106,51,.26);font:inherit;font-size:20px;background:#fffdf8}
     .results-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
-    .fine-print{font-size:18px;color:#81654d;max-width:56ch}
+    .fine-print{font-size:15px;color:#81654d;max-width:56ch}
 
-    footer{padding:30px 20px;text-align:center;color:#86684c;font-size:18px}
+    footer{padding:30px 20px;text-align:center;color:#86684c;font-size:15px}
 
     @media (max-width: 1280px){
-      :root{--fs-body:22px;--fs-h1:62px;--fs-h2:48px;--fs-h3:32px}
-      .page{grid-template-columns:1fr}
-      .sidebar{position:static}
-      .sort-columns{grid-template-columns:repeat(3,minmax(0,1fr))}
-      .hero-body,.grid-2,.mistake-panel,.results-grid{grid-template-columns:1fr}
+      :root{--fs-body:18px;--fs-h1:58px;--fs-h2:44px;--fs-h3:32px}
+      .hero-body,.grid-2,.results-grid{grid-template-columns:1fr}
     }
     @media (max-width: 860px){
-      :root{--fs-body:20px;--fs-h1:48px;--fs-h2:38px}
-      .topbar-inner,.hero,.page{padding-left:16px;padding-right:16px}
+      :root{--fs-body:16px;--fs-h1:44px;--fs-h2:34px}
+      .topbar-inner,.hero{padding-left:16px;padding-right:16px}
+      .page{grid-template-columns:minmax(0,1fr);padding-inline:12px}
+      .sidebar{position:static;max-height:none;overflow:visible}
+      .mistake-panel{grid-template-columns:minmax(0,1fr)}
+      .repair-rail{position:static}
+      .repair-rail:has(.options-box:not([hidden])) .mascot-card{visibility:visible}
+      .mascot-card{max-width:240px;padding:12px}
+      .options-box{position:fixed;inset-inline:12px;z-index:21;max-width:420px;margin-inline:auto}
+      .section .table-scroll{overflow-x:auto}
+      table.pretty{min-width:530px}
       .hero-copy{padding:30px;border-radius:36px;min-height:unset}
-      .lead{font-size:28px}
-      .button{font-size:24px;padding:16px 22px}
-      .sort-columns,.grid-3{grid-template-columns:1fr 1fr}
+      .lead{font-size:24px}
+      .button{font-size:20px;padding:16px 22px}
+      .grid-3{grid-template-columns:1fr 1fr}
       .jump{display:none}
-      .section{padding:22px}
-      .mistake-text{font-size:24px}
-      .rule-card p,.rule-card li,table.pretty th,table.pretty td{font-size:20px}
+      .section{padding:22px 14px 22px 18px}
+      .mistake-text{font-size:20px}
+      .rule-card p,.rule-card li,table.pretty th,table.pretty td{font-size:16px}
     }
     @media (max-width: 560px){
-      .sort-columns,.grid-3{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
       .hero-strip{font-size:14px}
-      .brand-title{font-size:18px}
+      .brand-title{font-size:15px}
       .brand-badge{width:56px;height:56px}
-      .hero-note,.section-intro,.lead{font-size:24px}
-      .quote-block{font-size:26px}
-      .prompt-card h3{font-size:28px}
+      .hero-note,.section-intro,.lead{font-size:20px}
+      .quote-block{font-size:22px}
+      .prompt-card h3{font-size:24px}
       .results-grid{grid-template-columns:1fr}
-      .mistake-text{font-size:22px}
-      .tag,.chip,.option-btn,.quiz-option{font-size:20px}
+      .mistake-text{font-size:18px}
+      .tag,.chip,.option-btn,.quiz-option{font-size:16px}
       .button{width:100%}
     }
   </style>
@@ -399,7 +444,7 @@
       <section class="section" id="big-table">
         <div class="section-label">04 / BIG OVERVIEW</div>
         <h2>Comparative and superlative forms at a glance</h2>
-        <table class="pretty">
+        <div class="table-scroll" tabindex="0" aria-label="Comparative and superlative overview"><table class="pretty">
           <thead><tr><th>Pattern</th><th>Comparative</th><th>Superlative</th></tr></thead>
           <tbody>
             <tr><td><strong>One syllable</strong></td><td>add <b>-er</b><br><b>small → smaller</b><br><b>fast → faster</b></td><td>add <b>-est</b><br><b>small → the smallest</b><br><b>fast → the fastest</b></td></tr>
@@ -409,13 +454,13 @@
             <tr><td><strong>Two or more syllables</strong></td><td><b>more / less + adjective</b><br><b>more useful</b><br><b>less expensive</b></td><td><b>the most / the least + adjective</b><br><b>the most useful</b><br><b>the least expensive</b></td></tr>
             <tr><td><strong>Irregular</strong></td><td><b>better</b>, <b>worse</b>, <b>farther / further</b></td><td><b>the best</b>, <b>the worst</b>, <b>the farthest / the furthest</b></td></tr>
           </tbody>
-        </table>
+        </table></div>
       </section>
 
       <section class="section" id="sort-comparative">
         <div class="section-label">05 / SORT THE WORDS</div>
         <h2>Put each adjective into the correct comparative column</h2>
-        <p class="section-intro">Tap a word in the bank, then tap the correct column. Correct answers turn green and show the comparative form. Wrong choices turn red.</p>
+        <p class="section-intro">Drag a word into the correct column, or tap the word and then the column. Correct answers show the comparative form in green. Red words stay in the bank so you can try again.</p>
         <div class="sort-wrap">
           <div class="word-bank" id="compBank"></div>
           <div class="sort-columns" id="compColumns"></div>
@@ -425,7 +470,7 @@
       <section class="section" id="sort-superlative">
         <div class="section-label">06 / SORT THE WORDS</div>
         <h2>Put each adjective into the correct superlative column</h2>
-        <p class="section-intro">The idea is the same: choose a word, then place it into the correct formation pattern.</p>
+        <p class="section-intro">Drag each word into its superlative column, or tap the word and then the column. Try again with any word marked in red.</p>
         <div class="sort-wrap">
           <div class="word-bank" id="supBank"></div>
           <div class="sort-columns" id="supColumns"></div>
@@ -439,11 +484,11 @@
         <div class="mistake-panel">
           <div>
             <div class="mistake-text" id="elephantText"></div>
-            <p style="font-size:22px;color:#8b6a4c;margin-top:14px">Tap the wrong phrase only when you have found it yourself.</p>
+            <p class="repair-hint">Tap the wrong phrase only when you have found it yourself.</p>
           </div>
-          <div class="mascot-card">
-            <img src="assets/elephant.png" alt="Friendly elephant reading a book" style="max-width:420px;mix-blend-mode:multiply">
-            <div class="options-box" id="elephantOptions"></div>
+          <div class="repair-rail">
+            <div class="mascot-card"><img src="assets/elephant.png" alt="Friendly elephant reading a book"></div>
+            <div class="options-box" id="elephantOptions" hidden></div>
           </div>
         </div>
       </section>
@@ -486,22 +531,37 @@
         <h2>Speaking cards about cars</h2>
         <div class="prompt-grid">
           <div class="prompt-card">
-            <h3>When it comes to long-distance road trips, is it better to travel in a spacious SUV or a fast sports coupé?</h3>
-            <div class="chips"><span class="tag">practical — практичний</span><span class="tag">exhausting — виснажливий</span><span class="tag">spacious — просторий</span></div>
-            <div class="target"><b>Target structure:</b> <code>...is considerably more [adjective] than..., especially when...</code></div>
-            <textarea placeholder="Your ideas or speaking notes..."></textarea>
+            <button type="button" class="flower-button" aria-expanded="false" aria-controls="speaking-prompt-1">
+              <span class="flower-icon" aria-hidden="true">🌸</span><span>Reveal question</span>
+            </button>
+            <div class="prompt-content" id="speaking-prompt-1" hidden>
+              <h3>When it comes to long-distance road trips, is it better to travel in a spacious SUV or a fast sports coupé?</h3>
+              <div class="chips"><span class="tag">practical — практичний</span><span class="tag">exhausting — виснажливий</span><span class="tag">spacious — просторий</span></div>
+              <div class="target"><b>Target structure:</b> <code>...is considerably more [adjective] than..., especially when...</code></div>
+              <textarea placeholder="Your ideas or speaking notes..."></textarea>
+            </div>
           </div>
           <div class="prompt-card">
-            <h3>Classic American muscle cars vs. modern electric supercars: which ones give a better driving experience, and why?</h3>
-            <div class="chips"><span class="tag">soulful — душевний</span><span class="tag">raw — неприборканий</span><span class="tag">predictable — передбачуваний</span></div>
-            <div class="target"><b>Target structure:</b> <code>...is infinitely more [adjective] than..., even though...</code></div>
-            <textarea placeholder="Your ideas or speaking notes..."></textarea>
+            <button type="button" class="flower-button" aria-expanded="false" aria-controls="speaking-prompt-2">
+              <span class="flower-icon" aria-hidden="true">🌸</span><span>Reveal question</span>
+            </button>
+            <div class="prompt-content" id="speaking-prompt-2" hidden>
+              <h3>Classic American muscle cars vs. modern electric supercars: which ones give a better driving experience, and why?</h3>
+              <div class="chips"><span class="tag">soulful — душевний</span><span class="tag">raw — неприборканий</span><span class="tag">predictable — передбачуваний</span></div>
+              <div class="target"><b>Target structure:</b> <code>...is infinitely more [adjective] than..., even though...</code></div>
+              <textarea placeholder="Your ideas or speaking notes..."></textarea>
+            </div>
           </div>
           <div class="prompt-card">
-            <h3>How does driving a manual transmission car compare to driving an automatic, especially for someone who genuinely loves cars?</h3>
-            <div class="chips"><span class="tag">engaging — захопливий</span><span class="tag">convenient — зручний</span><span class="tag">responsive — чутливий</span></div>
-            <div class="target"><b>Target structure:</b> <code>Even though an automatic is infinitely more [adjective] in heavy traffic, a manual is far more [adjective] because...</code></div>
-            <textarea placeholder="Your ideas or speaking notes..."></textarea>
+            <button type="button" class="flower-button" aria-expanded="false" aria-controls="speaking-prompt-3">
+              <span class="flower-icon" aria-hidden="true">🌸</span><span>Reveal question</span>
+            </button>
+            <div class="prompt-content" id="speaking-prompt-3" hidden>
+              <h3>How does driving a manual transmission car compare to driving an automatic, especially for someone who genuinely loves cars?</h3>
+              <div class="chips"><span class="tag">engaging — захопливий</span><span class="tag">convenient — зручний</span><span class="tag">responsive — чутливий</span></div>
+              <div class="target"><b>Target structure:</b> <code>Even though an automatic is infinitely more [adjective] in heavy traffic, a manual is far more [adjective] because...</code></div>
+              <textarea placeholder="Your ideas or speaking notes..."></textarea>
+            </div>
           </div>
         </div>
       </section>
@@ -517,22 +577,37 @@
         <h2>Speaking cards about animals</h2>
         <div class="prompt-grid">
           <div class="prompt-card">
-            <h3>How does an animal’s life in the wild compare to living in a modern zoo or sanctuary?</h3>
-            <div class="chips"><span class="tag">harsh — суворий</span><span class="tag">secure — безпечний</span><span class="tag">restrictive — обмежувальний</span></div>
-            <div class="target"><b>Target structure:</b> <code>The [comparative] a wild habitat becomes, the [comparative] it is for... to...</code></div>
-            <textarea placeholder="Your ideas or speaking notes..."></textarea>
+            <button type="button" class="flower-button" aria-expanded="false" aria-controls="speaking-prompt-4">
+              <span class="flower-icon" aria-hidden="true">🌸</span><span>Reveal question</span>
+            </button>
+            <div class="prompt-content" id="speaking-prompt-4" hidden>
+              <h3>How does an animal’s life in the wild compare to living in a modern zoo or sanctuary?</h3>
+              <div class="chips"><span class="tag">harsh — суворий</span><span class="tag">secure — безпечний</span><span class="tag">restrictive — обмежувальний</span></div>
+              <div class="target"><b>Target structure:</b> <code>The [comparative] a wild habitat becomes, the [comparative] it is for... to...</code></div>
+              <textarea placeholder="Your ideas or speaking notes..."></textarea>
+            </div>
           </div>
           <div class="prompt-card">
-            <h3>How does owning a high-maintenance exotic pet compare to having an independent pet like a cat?</h3>
-            <div class="chips"><span class="tag">demanding — вимогливий</span><span class="tag">rewarding — той, що приносить віддачу</span><span class="tag">time-consuming — затратний за часом</span></div>
-            <div class="target"><b>Target structure:</b> <code>The more [adjective] a pet is, the more [adjective] ...</code></div>
-            <textarea placeholder="Your ideas or speaking notes..."></textarea>
+            <button type="button" class="flower-button" aria-expanded="false" aria-controls="speaking-prompt-5">
+              <span class="flower-icon" aria-hidden="true">🌸</span><span>Reveal question</span>
+            </button>
+            <div class="prompt-content" id="speaking-prompt-5" hidden>
+              <h3>How does owning a high-maintenance exotic pet compare to having an independent pet like a cat?</h3>
+              <div class="chips"><span class="tag">demanding — вимогливий</span><span class="tag">rewarding — той, що приносить віддачу</span><span class="tag">time-consuming — затратний за часом</span></div>
+              <div class="target"><b>Target structure:</b> <code>The more [adjective] a pet is, the more [adjective] ...</code></div>
+              <textarea placeholder="Your ideas or speaking notes..."></textarea>
+            </div>
           </div>
           <div class="prompt-card">
-            <h3>Why do some people prefer adopting a rescue dog with a difficult past rather than buying a purebred puppy?</h3>
-            <div class="chips"><span class="tag">loyal — вірний</span><span class="tag">unpredictable — непередбачуваний</span><span class="tag">grateful — вдячний</span></div>
-            <div class="target"><b>Target structure:</b> <code>Even though rescue dogs can be slightly more [adjective] at first, they often turn out to be the [superlative] companions.</code></div>
-            <textarea placeholder="Your ideas or speaking notes..."></textarea>
+            <button type="button" class="flower-button" aria-expanded="false" aria-controls="speaking-prompt-6">
+              <span class="flower-icon" aria-hidden="true">🌸</span><span>Reveal question</span>
+            </button>
+            <div class="prompt-content" id="speaking-prompt-6" hidden>
+              <h3>Why do some people prefer adopting a rescue dog with a difficult past rather than buying a purebred puppy?</h3>
+              <div class="chips"><span class="tag">loyal — вірний</span><span class="tag">unpredictable — непередбачуваний</span><span class="tag">grateful — вдячний</span></div>
+              <div class="target"><b>Target structure:</b> <code>Even though rescue dogs can be slightly more [adjective] at first, they often turn out to be the [superlative] companions.</code></div>
+              <textarea placeholder="Your ideas or speaking notes..."></textarea>
+            </div>
           </div>
         </div>
       </section>
@@ -545,8 +620,8 @@
           <div>
             <div class="mistake-text" id="fordText"></div>
           </div>
-          <div class="soft-card">
-            <div class="options-box" id="fordOptions"></div>
+          <div class="repair-rail">
+            <div class="options-box" id="fordOptions" hidden></div>
           </div>
         </div>
       </section>
@@ -632,48 +707,164 @@
   function setupSort(words, bankId, columnsId, prefix, labels){
     const bank = document.getElementById(bankId);
     const columns = document.getElementById(columnsId);
+    const status = document.createElement('span');
+    status.className = 'sr-only';
+    status.setAttribute('role', 'status');
+    bank.before(status);
+
     let selected = null;
-    bank.innerHTML = '';
+    let dragged = null;
+    let touch = null;
+    let touchFrame = 0;
+
+    function select(entry){
+      selected?.chip.classList.remove('selected');
+      selected?.chip.setAttribute('aria-pressed', 'false');
+      selected = entry;
+      entry?.chip.classList.add('selected');
+      entry?.chip.setAttribute('aria-pressed', 'true');
+    }
+
+    function place(entry, column){
+      if(!entry || !bank.contains(entry.chip)) return;
+      select(null);
+      const {item, chip} = entry;
+      const correct = item.cat === column.dataset.category;
+      if(correct){
+        const result = document.createElement('div');
+        result.className = 'result-chip';
+        result.textContent = `${item.word} → ${item.form}`;
+        column.querySelector('.sort-list').appendChild(result);
+        chip.remove();
+        status.textContent = `Correct. ${item.word} → ${item.form}.`;
+      } else {
+        chip.classList.add('wrong');
+        status.textContent = `Try another column for ${item.word}.`;
+      }
+      markAnswer(`${prefix}-${item.word}`, correct);
+    }
+
+    function columnAt(x, y){
+      const column = document.elementFromPoint(x, y)?.closest('.sort-col');
+      return columns.contains(column) ? column : null;
+    }
+
+    function highlight(column){
+      columns.querySelector('.drop-target')?.classList.remove('drop-target');
+      column?.classList.add('drop-target');
+    }
+
+    function followTouch(){
+      const {x, y} = touch;
+      const edge = 55;
+      const top = document.querySelector('.topbar').getBoundingClientRect().bottom;
+      if(y > window.innerHeight - edge) window.scrollBy({top:12, behavior:'instant'});
+      else if(y < top + edge) window.scrollBy({top:-12, behavior:'instant'});
+      highlight(columnAt(x, y));
+      touchFrame = requestAnimationFrame(followTouch);
+    }
+
     words.forEach(item => {
       const chip = document.createElement('button');
+      const entry = {item, chip};
+      chip.type = 'button';
       chip.className = 'chip';
       chip.textContent = item.word;
       chip.dataset.word = item.word;
-      chip.addEventListener('click', () => {
-        if(chip.dataset.locked) return;
-        [...bank.querySelectorAll('.chip')].forEach(c => c.classList.remove('selected'));
-        chip.classList.add('selected');
-        selected = {item, chip};
+      chip.setAttribute('aria-pressed', 'false');
+      chip.draggable = true;
+      chip.addEventListener('click', () => select(entry));
+      chip.addEventListener('dragstart', event => {
+        if(touch){
+          event.preventDefault();
+          return;
+        }
+        dragged = entry;
+        select(entry);
+        event.dataTransfer.setData('text/plain', item.word);
+        event.dataTransfer.effectAllowed = 'move';
       });
+      chip.addEventListener('dragend', () => {
+        if(dragged === entry) select(null);
+        dragged = null;
+        highlight(null);
+      });
+      chip.addEventListener('pointerdown', event => {
+        if(event.pointerType !== 'touch' || touch) return;
+        const {pointerId, clientX, clientY} = event;
+        touch = {pointerId, x:clientX, y:clientY, startX:clientX, startY:clientY, preview:null};
+        chip.setPointerCapture(pointerId);
+      });
+      chip.addEventListener('pointermove', event => {
+        if(touch?.pointerId !== event.pointerId) return;
+        const {clientX, clientY} = event;
+        if(!touch.preview && Math.hypot(clientX - touch.startX, clientY - touch.startY) < 8) return;
+        if(!touch.preview){
+          const preview = document.createElement('span');
+          preview.className = 'chip drag-preview';
+          preview.textContent = item.word;
+          preview.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(preview);
+          touch.preview = preview;
+          select(entry);
+          touchFrame = requestAnimationFrame(followTouch);
+        }
+        touch.x = clientX;
+        touch.y = clientY;
+        touch.preview.style.left = `${clientX}px`;
+        touch.preview.style.top = `${clientY}px`;
+      });
+      function finishTouch(event){
+        if(touch?.pointerId !== event.pointerId) return;
+        const {preview} = touch;
+        touch = null;
+        if(!preview) return;
+        cancelAnimationFrame(touchFrame);
+        preview.remove();
+        highlight(null);
+        const column = event.type === 'pointerup' && columnAt(event.clientX, event.clientY);
+        if(column) place(entry, column);
+      }
+      chip.addEventListener('pointerup', finishTouch);
+      chip.addEventListener('pointercancel', finishTouch);
+      chip.addEventListener('lostpointercapture', finishTouch);
       bank.appendChild(chip);
     });
-    columns.innerHTML = '';
+
     labels.forEach(col => {
       const wrap = document.createElement('div');
       wrap.className = 'sort-col';
-      wrap.innerHTML = `<h3>${col.title}</h3><div class="dropnote">Tap this column after selecting a word.</div><div class="sort-list"></div>`;
-      wrap.addEventListener('click', () => {
-        if(!selected) return;
-        const {item, chip} = selected;
-        chip.classList.remove('selected');
-        const taskId = `${prefix}-${item.word}`;
-        if(item.cat === col.key){
-          chip.dataset.locked = '1';
-          chip.className = 'result-chip';
-          chip.textContent = `${item.word} → ${item.form}`;
-          wrap.querySelector('.sort-list').appendChild(chip);
-          markAnswer(taskId, true);
-        } else {
-          chip.classList.add('wrong');
-          markAnswer(taskId, false);
-          chip.dataset.locked = '1';
-          setTimeout(()=> chip.remove(), 900);
-        }
-        selected = null;
+      wrap.dataset.category = col.key;
+      wrap.tabIndex = 0;
+      wrap.setAttribute('role', 'button');
+      wrap.setAttribute('aria-label', col.title);
+      wrap.innerHTML = `<h3>${col.title}</h3><div class="sort-list"></div>`;
+      wrap.addEventListener('click', () => place(selected, wrap));
+      wrap.addEventListener('keydown', event => {
+        if(event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        place(selected, wrap);
+      });
+      wrap.addEventListener('dragover', event => {
+        if(!dragged) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+        highlight(wrap);
+      });
+      wrap.addEventListener('dragleave', event => {
+        if(!wrap.contains(event.relatedTarget)) wrap.classList.remove('drop-target');
+      });
+      wrap.addEventListener('drop', event => {
+        if(!dragged) return;
+        event.preventDefault();
+        place(dragged, wrap);
+        dragged = null;
+        highlight(null);
       });
       columns.appendChild(wrap);
     });
   }
+
   setupSort(comparativeWords,'compBank','compColumns','comp',[
     {key:'er',title:'+ -er'}, {key:'r',title:'+ -r (ends in -e)'}, {key:'double',title:'Double consonant + -er'}, {key:'y',title:'-y → -ier'}, {key:'more',title:'more / less + adjective'}, {key:'irregular',title:'Irregular'}
   ]);
@@ -681,46 +872,108 @@
     {key:'est',title:'the + -est'}, {key:'st',title:'the + -st (ends in -e)'}, {key:'double',title:'Double consonant + -est'}, {key:'y',title:'-y → -iest'}, {key:'most',title:'the most / the least + adjective'}, {key:'irregular',title:'Irregular'}
   ]);
 
-  function renderFixText(targetId, optionsId, prefix, data, introTitle){
+  function renderFixText(targetId, optionsId, prefix, data){
     const target = document.getElementById(targetId);
     const optionBox = document.getElementById(optionsId);
-    optionBox.innerHTML = `<div class="options-placeholder"><div><h3>${introTitle}</h3><p>Click a wrong form in the text to see three repair options.</p></div></div>`;
-    target.innerHTML = data.parts.map((part, idx) => {
-      if(typeof part === 'string') return part;
-      return `<span class="spot" data-spot="${part.id}">${part.wrong}</span>`;
-    }).join('');
+    const rail = optionBox.parentElement;
+    const topbar = document.querySelector('.topbar');
+    const narrow = window.matchMedia('(max-width: 860px)');
+    let anchor = null;
 
-    target.querySelectorAll('.spot').forEach(el => {
-      el.addEventListener('click', () => {
-        if(el.dataset.done) return;
-        target.querySelectorAll('.spot').forEach(s => s.classList.remove('active'));
-        el.classList.add('active');
-        const item = data.map[el.dataset.spot];
-        optionBox.innerHTML = `<h3>Choose the best correction</h3><p>Read the sentence again and pick the best repair.</p>`;
-        item.options.forEach((opt, i) => {
-          const btn = document.createElement('button');
-          btn.className = 'option-btn';
-          btn.textContent = String.fromCharCode(65+i) + ') ' + opt;
-          btn.addEventListener('click', () => {
-            const taskId = `${prefix}-${item.id}`;
-            if(opt === item.correct){
-              el.textContent = item.correct;
-              el.classList.remove('active','wrong');
-              el.classList.add('correct');
-              el.dataset.done = '1';
-              markAnswer(taskId, true);
-              optionBox.innerHTML = `<h3>Great!</h3><p>You repaired the phrase correctly.</p><span class="note-good">✓ ${item.correct}</span>`;
-            } else {
-              el.classList.remove('active');
-              el.classList.add('wrong');
-              el.dataset.done = '1';
-              markAnswer(taskId, false);
-              optionBox.innerHTML = `<h3>Not this time</h3><p>The task is now marked. Compare your choice with the correct form.</p><span class="note-bad">✕ ${item.wrong}</span><span class="note-good">✓ ${item.correct}</span>`;
-            }
+    function positionOptions(){
+      if(!anchor) return;
+      const rect = anchor.getClientRects()[0];
+      const topEdge = topbar.getBoundingClientRect().bottom + 8;
+      const bottomEdge = window.innerHeight - 10;
+      const anchorVisible = rect.bottom > topEdge && rect.top < bottomEdge;
+      optionBox.style.visibility = narrow.matches && !anchorVisible ? 'hidden' : '';
+      optionBox.style.maxHeight = `${bottomEdge - topEdge}px`;
+      const height = optionBox.offsetHeight;
+
+      if(narrow.matches){
+        const below = rect.bottom + 8;
+        const above = rect.top - height - 8;
+        const top = below + height <= bottomEdge ? below : above;
+        optionBox.style.top = `${Math.max(topEdge, Math.min(top, bottomEdge - height))}px`;
+        return;
+      }
+
+      const railTop = rail.getBoundingClientRect().top;
+      const lowest = Math.max(railTop, railTop + rail.clientHeight - height);
+      const visibleTarget = anchorVisible ? Math.min(rect.top, bottomEdge - height) : rect.top;
+      const top = Math.max(railTop, Math.min(lowest, visibleTarget));
+      optionBox.style.top = `${top - railTop}px`;
+    }
+
+    function closeOptions(){
+      if(!anchor) return;
+      anchor.classList.remove('active');
+      anchor.setAttribute('aria-expanded', 'false');
+      if(optionBox.contains(document.activeElement)){
+        anchor.focus({preventScroll:true});
+      }
+      anchor = null;
+      optionBox.hidden = true;
+    }
+
+    function showOptions(heading, message, focus){
+      optionBox.innerHTML = `<button type="button" class="repair-close" aria-label="Close correction options">×</button>
+        <h3>${heading}</h3><p>${message}</p>`;
+      const close = optionBox.querySelector('.repair-close');
+      close.addEventListener('click', closeOptions);
+      optionBox.hidden = false;
+      if(focus) close.focus({preventScroll:true});
+    }
+
+    target.innerHTML = data.parts.map(part => typeof part === 'string' ? part :
+      `<span class="spot" data-spot="${part.id}" role="button" tabindex="0" aria-expanded="false" aria-controls="${optionsId}">${part.wrong}</span>`).join('');
+
+    target.querySelectorAll('.spot').forEach(spot => {
+      function openOptions(withKeyboard){
+        if(spot.dataset.done) return;
+        closeOptions();
+        anchor = spot;
+        spot.classList.add('active');
+        spot.setAttribute('aria-expanded', 'true');
+        const item = data.map[spot.dataset.spot];
+        showOptions('Choose the best correction', 'Read the sentence again and pick the best repair.', false);
+        item.options.forEach((option, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'option-btn';
+          button.textContent = `${String.fromCharCode(65 + index)}) ${option}`;
+          button.addEventListener('click', () => {
+            const correct = option === item.correct;
+            if(correct) spot.textContent = item.correct;
+            spot.classList.remove('active');
+            spot.classList.add(correct ? 'correct' : 'wrong');
+            spot.dataset.done = '1';
+            spot.setAttribute('aria-disabled', 'true');
+            markAnswer(`${prefix}-${item.id}`, correct);
+            showOptions(correct ? 'Great!' : 'Not this time',
+              correct ? 'You repaired the phrase correctly.' : 'Compare your choice with the correct form.',
+              document.activeElement === button);
+            if(!correct) optionBox.insertAdjacentHTML('beforeend', `<span class="note-bad">✕ ${item.wrong}</span>`);
+            optionBox.insertAdjacentHTML('beforeend', `<span class="note-good">✓ ${item.correct}</span>`);
+            positionOptions();
           });
-          optionBox.appendChild(btn);
+          optionBox.appendChild(button);
         });
+        positionOptions();
+        if(withKeyboard) optionBox.querySelector('.option-btn').focus({preventScroll:true});
+      }
+      spot.addEventListener('click', () => openOptions(false));
+      spot.addEventListener('keydown', event => {
+        if(event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        openOptions(true);
       });
+    });
+
+    window.addEventListener('scroll', positionOptions, {passive:true});
+    window.addEventListener('resize', positionOptions);
+    document.addEventListener('keydown', event => {
+      if(event.key === 'Escape') closeOptions();
     });
   }
 
@@ -749,7 +1002,7 @@
       '6':{id:'6',wrong:'friendlyer',correct:'friendlier',options:['friendlier','friendly-est','more friendlyer']}
     }
   };
-  renderFixText('elephantText','elephantOptions','elephant',elephantData,'Little grammar safari');
+  renderFixText('elephantText','elephantOptions','elephant',elephantData);
 
   const quizData = [
     {part:'Part 1. Ford v Ferrari',q:'1. During the 1966 Le Mans race, the Ford GT40 Mk II proved to be _________ than many of its competitors, helping Ford achieve a historic victory.',opts:['A) significantly more competitive','B) much competitiver','C) by far the most competitive','D) as competitive'],answer:0},
@@ -801,10 +1054,10 @@
 
   const fordData = {
     parts:[
-      'In the 1960s, the competition between Ford and Ferrari became one of the ',{id:'1',wrong:'more intense'},' rivalries in motorsport history. Ferrari was considered ',{id:'2',wrong:'the most successful than'},' many other racing teams, while Ford was determined to prove that American cars could be just as ',{id:'3',wrong:'more competitive'},' as European ones. Henry Ford II believed that building a ',{id:'4',wrong:'more faster'},' racing car would help his company gain international recognition. However, the engineers soon realised that creating a reliable vehicle was much ',{id:'5',wrong:'difficulter'},' than they had expected. The GT40 was powerful, but its early versions were far ',{id:'6',wrong:'less stable as'},' Ferrari\'s cars when cornering at high speeds. The team understood that the ',{id:'7',wrong:'more lighter'},' the vehicle became, the easier it would be to improve its acceleration. Ken Miles was one of the ',{id:'8',wrong:'most talentedest'},' drivers on the team. His experience made him considerably ',{id:'9',wrong:'more better'},' at identifying technical problems than many other drivers. After months of testing, Ford developed a car that was significantly ',{id:'10',wrong:'more quicker'},' and more reliable than before. By 1966, the GT40 had become one of the ',{id:'11',wrong:'most fastest'},' racing cars in the world. For Ford, winning Le Mans was ',{id:'12',wrong:'by far more important'},' goal than simply selling more cars. The final race was even ',{id:'13',wrong:'more dramatic as'},' anyone had predicted, proving that success depends on much more than money alone.'
+      'In the 1960s, the competition between Ford and Ferrari became one of ',{id:'1',wrong:'the more intense'},' rivalries in motorsport history. Ferrari was considered ',{id:'2',wrong:'the most successful than'},' many other racing teams, while Ford was determined to prove that American cars could be just as ',{id:'3',wrong:'more competitive'},' as European ones. Henry Ford II believed that building a ',{id:'4',wrong:'more faster'},' racing car would help his company gain international recognition. However, the engineers soon realised that creating a reliable vehicle was much ',{id:'5',wrong:'difficulter'},' than they had expected. The GT40 was powerful, but its early versions were far ',{id:'6',wrong:'less stable as'},' Ferrari\'s cars when cornering at high speeds. The team understood that the ',{id:'7',wrong:'more lighter'},' the vehicle became, the easier it would be to improve its acceleration. Ken Miles was one of the ',{id:'8',wrong:'most talentedest'},' drivers on the team. His experience made him considerably ',{id:'9',wrong:'more better'},' at identifying technical problems than many other drivers. After months of testing, Ford developed a car that was significantly ',{id:'10',wrong:'more quicker'},' and more reliable than before. By 1966, the GT40 had become one of the ',{id:'11',wrong:'most fastest'},' racing cars in the world. For Ford, winning Le Mans was ',{id:'12',wrong:'by far more important'},' goal than simply selling more cars. The final race was even ',{id:'13',wrong:'more dramatic as'},' anyone had predicted, proving that success depends on much more than money alone.'
     ],
     map:{
-      '1':{id:'1',wrong:'more intense',correct:'the most intense',options:['the intense','the most intense','intenser']},
+      '1':{id:'1',wrong:'the more intense',correct:'the most intense',options:['the intense','the most intense','intenser']},
       '2':{id:'2',wrong:'the most successful than',correct:'more successful than',options:['most successful of','more successful than','the successful than']},
       '3':{id:'3',wrong:'more competitive',correct:'competitive',options:['competitive','the most competitive','competitiver']},
       '4':{id:'4',wrong:'more faster',correct:'faster',options:['more fast','faster','the fastest']},
@@ -815,14 +1068,32 @@
       '9':{id:'9',wrong:'more better',correct:'better',options:['more good','better','best']},
       '10':{id:'10',wrong:'more quicker',correct:'quicker',options:['quicker','more quick','the quickest']},
       '11':{id:'11',wrong:'most fastest',correct:'fastest',options:['the fastest','fastest','more fastest']},
-      '12':{id:'12',wrong:'by far more important',correct:'by far the most important',options:['by far the important','by far the most important','more importantly']},
+      '12':{id:'12',wrong:'by far more important',correct:'a far more important',options:['by far the important','a far more important','more importantly']},
       '13':{id:'13',wrong:'more dramatic as',correct:'more dramatic than',options:['the most dramatic as','more dramatic than','dramatic as']}
     }
   };
-  renderFixText('fordText','fordOptions','ford',fordData,'Race-article repair');
+  renderFixText('fordText','fordOptions','ford',fordData);
 
   document.getElementById('resetBtn').addEventListener('click', () => {
     if(confirm('Clear all current answers and start again?')) window.location.reload();
+  });
+
+  document.querySelectorAll('.flower-button').forEach(button => {
+    button.addEventListener('click', () => {
+      const content = document.getElementById(button.getAttribute('aria-controls'));
+      content.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      button.tabIndex = -1;
+      const question = content.querySelector('h3');
+      question.tabIndex = -1;
+      question.focus({preventScroll:true});
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        button.hidden = true;
+      } else {
+        button.classList.add('falling');
+        button.addEventListener('animationend', () => { button.hidden = true; }, {once:true});
+      }
+    }, {once:true});
   });
 
   renderProgress();
